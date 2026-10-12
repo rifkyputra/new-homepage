@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Rifky Resume Preview</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #1f1f1f; }
+      iframe { width: 100%; height: 100%; border: 0; }
+      #status {
+        position: fixed;
+        right: 12px;
+        bottom: 10px;
+        z-index: 1;
+        padding: 6px 9px;
+        border-radius: 8px;
+        background: rgba(0,0,0,.65);
+        color: #fff;
+        font: 12px/1.2 system-ui, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe id="pdf" src="./Rifky_Putra_Resume.pdf#view=FitH"></iframe>
+    <div id="status">watching PDF…</div>
+    <script>
+      const pdf = document.getElementById("pdf");
+      const status = document.getElementById("status");
+      let lastModified = null;
+
+      async function check() {
+        try {
+          const res = await fetch("./Rifky_Putra_Resume.pdf", { method: "HEAD", cache: "no-store" });
+          const next = res.headers.get("last-modified") || res.headers.get("etag") || String(Date.now());
+          if (lastModified && next !== lastModified) {
+            pdf.src = `./Rifky_Putra_Resume.pdf?t=${Date.now()}#view=FitH`;
+            status.textContent = "reloaded " + new Date().toLocaleTimeString();
+          }
+          lastModified = next;
+        } catch (err) {
+          status.textContent = "serve over http for auto-reload";
+        }
+      }
+
+      check();
+      setInterval(check, 1000);
+    </script>
+  </body>
+</html>
