@@ -1,270 +1,109 @@
 <script lang="ts">
-  import { Calendar, Clock, Tag, ArrowRight, Search } from "@lucide/svelte";
-  import { fade, fly } from "svelte/transition";
-  import { formatDate, loadBlogPosts, type BlogPost } from "$lib/blog";
-  import { Nav, Footer, GradientBackground } from "$lib/components";
-  import { onMount } from "svelte";
+  import { ArrowRight, Search } from "@lucide/svelte";
+  import Seo from "$lib/components/Seo.svelte";
+  import { formatDate } from "$lib/blog";
+  import type { PageData } from "./$types";
 
-  let data = $state<{ posts: BlogPost[] }>({ posts: [] });
-
-  onMount(() => {
-    loadBlogPosts().then((posts) => {
-      data = { posts: posts || [] };
-    });
-  });
+  let { data }: { data: PageData } = $props();
 
   let searchQuery = $state("");
   let selectedTag = $state("");
 
-  // Derive filtered posts based on search and tag filters
-  let filteredPosts = $derived(
-    data?.posts.filter((post) => {
+  const allTags = $derived(
+    [...new Set(data.posts.flatMap((p) => p.metadata.tags))].sort((a, b) => a.localeCompare(b)),
+  );
+
+  const filtered = $derived.by(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return data.posts.filter((p) => {
+      const m = p.metadata;
       const matchesSearch =
-        searchQuery === "" ||
-        post.metadata.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.metadata.excerpt
-          .toLowerCase()
-          .includes(searchQuery.toLowerCase()) ||
-        post.metadata.tags.some((tag) =>
-          tag.toLowerCase().includes(searchQuery.toLowerCase())
-        );
+        !q ||
+        m.title.toLowerCase().includes(q) ||
+        m.excerpt.toLowerCase().includes(q) ||
+        m.tags.some((t) => t.toLowerCase().includes(q));
+      return matchesSearch && (!selectedTag || m.tags.includes(selectedTag));
+    });
+  });
 
-      const matchesTag =
-        selectedTag === "" || post.metadata.tags.includes(selectedTag);
-
-      return matchesSearch && matchesTag;
-    })
-  );
-
-  const allTags = $derived([
-    ...new Set(data?.posts.flatMap((post) => post.metadata.tags)),
-  ]);
-  const featuredPost = $derived(
-    filteredPosts?.find((post) => post.metadata.featured)
-  );
-  const regularPosts = $derived(
-    filteredPosts?.filter((post) => !post.metadata.featured)
-  );
+  const filtering = $derived(searchQuery !== "" || selectedTag !== "");
+  const featured = $derived(filtering ? undefined : filtered.find((p) => p.metadata.featured));
+  const rest = $derived(filtered.filter((p) => p !== featured));
 </script>
 
-<GradientBackground>
-  <!-- Navigation -->
-    <Nav />
+<Seo
+  title="Writing"
+  description="Posts by Rifky Adni Putra on self-hosting, deployment, Rust tooling and web frameworks, with benchmarks and honest caveats."
+/>
 
-  <!-- Main Content -->
-  <main class="container mx-auto px-6 py-12 text-white">
-    <!-- Hero Section -->
-    <div class="text-center mb-16" in:fade={{ duration: 800 }}>
-      <h1
-        class="text-5xl font-bold mb-4 bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent"
-      >
-        Blog & Insights
-      </h1>
-      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
-        Thoughts on web development, design, technology, and everything in
-        between. Join me on my journey of continuous learning and sharing
-        knowledge.
-      </p>
-    </div>
+<div class="container-page py-12 sm:py-16">
+  <header class="max-w-2xl">
+    <p class="eyebrow">Writing</p>
+    <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Notes from building things</h1>
+    <p class="mt-4 text-lg text-muted">Deployment, self-hosting, Rust tools and web frameworks. Measured where it matters.</p>
+  </header>
 
-    <!-- Search and Filter -->
-    <div
-      class="mb-12 flex flex-col justify-center items-start gap-6"
-      in:fade={{ duration: 600, delay: 200 }}
-    >
-      <div class="relative flex-1">
-        <Search class="absolute top-3.5 left-3  w-5 h-5 text-gray-400 z-10" />
-        <input
-          type="text"
-          placeholder="Search articles..."
-          bind:value={searchQuery}
-          class=" pl-10 pr-4 py-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg focus:outline-none focus:border-slate-400 transition-colors"
-        />
-      </div>
-      <div class="flex flex-col md:flex-row gap-4 max-w-4xl">
-        <!-- Search Input -->
-
-        <!-- Tag Filter -->
-        <div class="flex gap-2 flex-wrap">
+  <div class="mt-10 space-y-4">
+    <label class="relative block max-w-md">
+      <span class="sr-only">Search posts</span>
+      <Search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
+      <input type="search" bind:value={searchQuery} placeholder="Search posts" class="field !pl-9" />
+    </label>
+    <div class="-mx-5 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0" role="group" aria-label="Filter by tag">
+      <div class="flex w-max gap-2 sm:w-auto sm:flex-wrap">
+        {#each ["", ...allTags] as tag}
           <button
-            onclick={() => (selectedTag = "")}
-            class="px-4 py-2 rounded-lg border transition-colors {selectedTag ===
-            ''
-              ? 'bg-slate-600 border-slate-600'
-              : 'bg-white/10 border-white/20 hover:border-slate-400'}"
+            type="button"
+            onclick={() => (selectedTag = tag)}
+            aria-pressed={selectedTag === tag}
+            class="min-h-9 rounded-full border px-3 font-mono text-xs transition-colors {selectedTag === tag
+              ? 'border-accent bg-accent-soft text-fg'
+              : 'border-line text-muted hover:text-fg'}"
           >
-            All
+            {tag || "All"}
           </button>
-          {#each allTags as tag}
-            <button
-              onclick={() => (selectedTag = tag)}
-              class="px-4 py-2 rounded-lg border transition-colors {selectedTag ===
-              tag
-                ? 'bg-slate-600 border-slate-600'
-                : 'bg-white/10 border-white/20 hover:border-slate-400'}"
-            >
-              {tag}
-            </button>
-          {/each}
-        </div>
-      </div>
-    </div>
-
-    <!-- Featured Post -->
-    {#if featuredPost}
-      <section class="mb-16" in:fade={{ duration: 800, delay: 400 }}>
-        <h2 class="text-2xl font-bold mb-6">Featured Article</h2>
-        <article
-          class="featured-post bg-gradient-to-r from-slate-600/20 to-blue-600/20 backdrop-blur-sm rounded-2xl p-8 border border-slate-400/30"
-        >
-          <div class="flex flex-col lg:flex-row gap-8">
-            <div class="flex-1">
-              <div class="flex items-center gap-4 mb-4 text-sm text-gray-300">
-                <div class="flex items-center gap-2">
-                  <Calendar class="w-4 h-4" />
-                  <span>{formatDate(featuredPost.metadata.date)}</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <Clock class="w-4 h-4" />
-                  <span>{featuredPost.metadata.readTime}</span>
-                </div>
-              </div>
-
-              <h3 class="text-3xl font-bold mb-4 leading-tight">
-                {featuredPost.metadata.title}
-              </h3>
-
-              <p class="text-gray-300 mb-6 text-lg leading-relaxed">
-                {featuredPost.metadata.excerpt}
-              </p>
-
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap gap-2">
-                  {#each featuredPost.metadata.tags as tag}
-                    <span
-                      class="px-3 py-1 bg-slate-500/30 text-gray-200 rounded-full text-sm"
-                    >
-                      {tag}
-                    </span>
-                  {/each}
-                </div>
-
-                <a
-                  href="/blog/{featuredPost.slug}"
-                  class="inline-flex items-center gap-2 px-6 py-3 bg-slate-600 hover:bg-slate-500 rounded-lg transition-colors font-semibold"
-                >
-                  Read More
-                  <ArrowRight class="w-4 h-4" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </article>
-      </section>
-    {/if}
-
-    <!-- Regular Posts Grid -->
-    <section>
-      <h2 class="text-2xl font-bold mb-8">Latest Articles</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {#each regularPosts as post, index}
-          <article
-            class="blog-card bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 hover:border-slate-400/50 transition-all duration-300 hover:transform hover:scale-105"
-            in:fly={{ y: 50, duration: 600, delay: index * 100 + 600 }}
-          >
-            <div class="flex items-center gap-4 mb-4 text-sm text-gray-400">
-              <div class="flex items-center gap-2">
-                <Calendar class="w-4 h-4" />
-                <span>{formatDate(post.metadata.date)}</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <Clock class="w-4 h-4" />
-                <span>{post.metadata.readTime}</span>
-              </div>
-            </div>
-
-            <h3
-              class="text-xl font-bold mb-3 leading-tight hover:text-slate-300 transition-colors"
-            >
-              <a href="/blog/{post.slug}">
-                {post.metadata.title}
-              </a>
-            </h3>
-
-            <p class="text-gray-300 mb-4 text-sm leading-relaxed">
-              {post.metadata.excerpt}
-            </p>
-
-            <div class="flex flex-wrap gap-2 mb-4">
-              {#each post.metadata.tags as tag}
-                <span
-                  class="px-2 py-1 bg-slate-500/20 text-gray-200 rounded-full text-xs"
-                >
-                  {tag}
-                </span>
-              {/each}
-            </div>
-
-            <a
-              href="/blog/{post.slug}"
-              class="inline-flex items-center gap-2 text-slate-300 hover:text-slate-200 transition-colors font-semibold text-sm"
-            >
-              Read More
-              <ArrowRight class="w-4 h-4" />
-            </a>
-          </article>
         {/each}
       </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- Newsletter Signup -->
-    <section class="mt-16 text-center">
-      <div
-        class="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10"
-        in:fade={{ duration: 800, delay: 1000 }}
-      >
-        <h2 class="text-3xl font-bold mb-4">Stay Updated</h2>
-        <p class="text-gray-300 mb-6 max-w-lg mx-auto">
-          Get notified when I publish new articles. No spam, just quality
-          content about web development and technology.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-          <input
-            type="email"
-            placeholder="Enter your email"
-            class="flex-1 px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:border-slate-400 transition-colors"
-          />
-          <button
-            class="px-6 py-3 bg-slate-600 hover:bg-slate-500 rounded-lg transition-colors font-semibold"
-          >
-            Subscribe
-          </button>
-        </div>
+  {#if featured}
+    <a href="/blog/{featured.slug}" class="card card-hover group mt-10 block p-6 sm:p-10">
+      <p class="eyebrow">Featured</p>
+      <h2 class="mt-3 text-2xl font-bold group-hover:text-accent sm:text-3xl">{featured.metadata.title}</h2>
+      <p class="mt-4 max-w-3xl leading-relaxed text-muted">{featured.metadata.excerpt}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-subtle">
+        <time datetime={featured.metadata.date}>{formatDate(featured.metadata.date)}</time>
+        <span>{featured.metadata.readTime}</span>
+        <span class="inline-flex items-center gap-1 text-accent">Read post <ArrowRight class="h-3.5 w-3.5" /></span>
       </div>
-    </section>
+    </a>
+  {/if}
 
-    <!-- Footer -->
-    <Footer class="mt-20" />
-  </main>
-</GradientBackground>
-
-<style>
-  .featured-post {
-    background: linear-gradient(
-      135deg,
-      rgba(33, 30, 36, 0.2),
-      rgba(59, 130, 246, 0.2)
-    );
-    border: 1px solid rgba(147, 51, 234, 0.3);
-  }
-
-  .blog-card {
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(10px);
-  }
-
-  .blog-card:hover {
-    background: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 20px 40px rgba(147, 51, 234, 0.1);
-  }
-</style>
+  {#if rest.length}
+    <ul class="mt-10 divide-y divide-line border-y border-line">
+      {#each rest as post (post.slug)}
+        <li>
+          <a href="/blog/{post.slug}" class="group grid gap-2 py-6 sm:grid-cols-[10rem_1fr] sm:gap-8">
+            <div class="font-mono text-xs text-subtle">
+              <time datetime={post.metadata.date}>{formatDate(post.metadata.date)}</time>
+              <span class="sm:block sm:mt-1"> · {post.metadata.readTime}</span>
+            </div>
+            <div>
+              <h2 class="text-lg font-semibold group-hover:text-accent">{post.metadata.title}</h2>
+              <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{post.metadata.excerpt}</p>
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                {#each post.metadata.tags.slice(0, 4) as tag}<span class="tag">{tag}</span>{/each}
+              </div>
+            </div>
+          </a>
+        </li>
+      {/each}
+    </ul>
+  {:else if !featured}
+    <div class="card mt-10 p-10 text-center">
+      <p class="text-muted">No posts match.</p>
+      <button type="button" class="btn btn-secondary mt-4" onclick={() => { searchQuery = ""; selectedTag = ""; }}>Clear filters</button>
+    </div>
+  {/if}
+</div>

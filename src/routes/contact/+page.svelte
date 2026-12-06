@@ -1,194 +1,67 @@
 <script lang="ts">
-  import {
-    Github,
-    Linkedin,
-    Mail,
-    Twitter,
-    Download,
-  } from "@lucide/svelte";
-  import { fade, fly } from "svelte/transition";
-  import { Nav, Footer, GradientBackground, ContactForm } from "$lib/components";
+  import { ArrowUpRight, Download, Github, Linkedin, Mail, Twitter } from "@lucide/svelte";
+  import ContactForm from "$lib/components/ContactForm.svelte";
+  import Seo from "$lib/components/Seo.svelte";
+  import { site } from "$lib/site";
 
-  const socialLinks = [
-    {
-      name: "GitHub",
-      description: "Check out my code and open source contributions",
-      url: "https://github.com/rifkyputra",
-      icon: Github,
-      color: "from-gray-700 to-gray-900",
-    },
-    {
-      name: "LinkedIn",
-      description: "Connect with me professionally",
-      url: "https://linkedin.com/in/rifptra",
-      icon: Linkedin,
-      color: "from-blue-600 to-blue-800",
-    },
-    {
-      name: "Email",
-      description: "Send me a message directly",
-      url: "mailto:rifkyadp@gmail.com",
-      icon: Mail,
-      color: "from-red-500 to-red-700",
-    },
-    {
-      name: "Twitter",
-      description: "Follow my thoughts and updates",
-      url: "https://twitter.com/0xrkyy",
-      icon: Twitter,
-      color: "from-sky-400 to-sky-600",
-    },
-  ];
-
-  const resources = [
-    {
-      name: "Resume/CV",
-      description: "Download my latest resume",
-      icon: Download,
-      type: "PDF",
-    },
+  const links = [
+    { name: "Email", handle: site.email, href: `mailto:${site.email}`, icon: Mail },
+    { name: "LinkedIn", handle: "in/rifptra", href: site.social.linkedin, icon: Linkedin },
+    { name: "GitHub", handle: "rifkyputra", href: site.social.github, icon: Github },
+    { name: "X", handle: "@0xrkyy", href: site.social.x, icon: Twitter },
   ];
 </script>
 
-<GradientBackground>
-    <Nav />
+<Seo title="Contact" description="Contact Rifky Adni Putra by email, LinkedIn or the contact form, or download the résumé." />
 
-  <main class="container mx-auto px-6 py-12 text-white">
-    <div class="text-center mb-16" in:fade={{ duration: 800 }}>
-      <h1
-        class="text-5xl font-bold mb-4 bg-gradient-to-r from-white via-purple-200 to-purple-400 bg-clip-text text-transparent"
-      >
-        Let's Connect
-      </h1>
-      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
-        Find me across the web and let's start a conversation. I'm always
-        excited to meet new people and discuss interesting projects.
-      </p>
-    </div>
+<div class="container-page py-12 sm:py-16">
+  <header class="max-w-2xl">
+    <p class="eyebrow">Contact</p>
+    <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Let's talk</h1>
+    <p class="mt-4 text-lg text-muted">
+      For roles, collaborations, or a question about something I built or wrote. Email is the fastest way to reach me.
+    </p>
+  </header>
 
-    <!-- Social Links Grid -->
-    <section class="mb-16">
-      <h2 class="text-2xl font-bold mb-8 text-center">
-        Social Media & Professional
-      </h2>
-      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        {#each socialLinks as link, index}
-          <a
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="link-card group bg-gradient-to-br {link.color} p-6 rounded-xl border border-white/20 hover:border-white/40 transition-all duration-300 hover:transform hover:scale-105 hover:shadow-2xl"
-            in:fly={{ y: 50, duration: 600, delay: index * 100 }}
-          >
-            <div class="flex items-start gap-4">
-              <div
-                class="p-3 bg-white/20 rounded-lg group-hover:bg-white/30 transition-colors"
-              >
-                <link.icon class="w-6 h-6" />
-              </div>
-              <div class="flex-1">
-                <h3
-                  class="text-xl font-bold mb-2 group-hover:text-white transition-colors"
-                >
-                  {link.name}
-                </h3>
-                <p class="text-white/80 text-sm leading-relaxed">
-                  {link.description}
-                </p>
-              </div>
-            </div>
-          </a>
-        {/each}
-      </div>
-    </section>
-
-    <!-- Resources Section -->
-    <section class="mb-16">
-      <h2 class="text-2xl font-bold mb-8 text-center">Resources</h2>
-      <div class="flex justify-center">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-2xl">
-          {#each resources as resource, index}
+  <div class="mt-12 grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+    <div class="space-y-8">
+      <ul class="divide-y divide-line border-y border-line">
+        {#each links as link}
+          <li>
             <a
-              href="/Rifky_Putra_Resume.pdf"
-              download="Rifky_Putra_Resume.pdf"
-              class="resource-card group bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/20 hover:border-purple-400/50 transition-all duration-300 hover:transform hover:scale-105 text-left w-full block"
-              in:fade={{ duration: 600, delay: index * 200 }}
+              href={link.href}
+              class="group flex min-h-16 items-center gap-4 py-3"
+              target={link.href.startsWith("http") ? "_blank" : undefined}
+              rel={link.href.startsWith("http") ? "me noopener" : undefined}
             >
-              <div class="flex items-center gap-4">
-                <div
-                  class="p-3 bg-purple-500/20 rounded-lg group-hover:bg-purple-500/30 transition-colors"
-                >
-                  <resource.icon class="w-6 h-6 text-purple-300" />
-                </div>
-                <div class="flex-1">
-                  <h3
-                    class="text-lg font-bold mb-1 group-hover:text-purple-300 transition-colors"
-                  >
-                    {resource.name}
-                  </h3>
-                  <p class="text-gray-300 text-sm mb-1">
-                    {resource.description}
-                  </p>
-                  <span class="text-xs text-purple-400 font-semibold">
-                    {resource.type}
-                  </span>
-                </div>
-              </div>
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line text-muted group-hover:text-accent">
+                <link.icon class="h-5 w-5" />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-sm font-semibold text-fg">{link.name}</span>
+                <span class="block truncate text-sm text-muted">{link.handle}</span>
+              </span>
+              <ArrowUpRight class="h-4 w-4 shrink-0 text-subtle group-hover:text-fg" />
             </a>
-          {/each}
-        </div>
-      </div>
-    </section>
+          </li>
+        {/each}
+      </ul>
 
-    <div class="text-center mb-12">
-      <h2 class="text-3xl font-bold mb-4">Ready to collaborate?</h2>
-      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
-        Got a project, question, or just want to say hi? Fill out the form below
-        and I'll get back to you as soon as I can.
-      </p>
+      <a href={site.resume} class="card card-hover flex items-center gap-4 p-5">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+          <Download class="h-5 w-5" />
+        </span>
+        <span>
+          <span class="block text-sm font-semibold">Résumé</span>
+          <span class="block text-sm text-muted">PDF</span>
+        </span>
+      </a>
     </div>
 
-    <section class="max-w-2xl mx-auto">
-      <ContactForm class="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10" />
-    </section>
-
-    <Footer class="mt-20" />
-  </main>
-</GradientBackground>
-
-<style>
-  .link-card {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .link-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.1),
-      transparent
-    );
-    transition: left 0.5s;
-  }
-
-  .link-card:hover::before {
-    left: 100%;
-  }
-
-  .resource-card {
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(10px);
-  }
-
-  .resource-card:hover {
-    background: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 20px 40px rgba(147, 51, 234, 0.1);
-  }
-</style>
+    <div>
+      <h2 class="text-xl font-semibold">Send a message</h2>
+      <p class="mt-2 text-sm text-muted">It goes straight to my inbox.</p>
+      <ContactForm class="mt-6" />
+    </div>
+  </div>
+</div>

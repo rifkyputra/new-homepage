@@ -1,10 +1,10 @@
 ---
 title: "Introducing Dockyy: A Modern Docker Management Dashboard"
-excerpt: "As developers, we often find ourselves juggling multiple Docker containers, managing various Git repositories, and orchestrating complex multi-container applications. While Docker Desktop provides basic container management, I wanted something more powerful—a unified dashboard that combines container orchestration, Git repository management, and infrastructure tooling in one place. That's how **Dockyy** was born."
+excerpt: "As developers, we often find ourselves juggling multiple Docker containers, managing various Git repositories, and orchestrating complex multi-container applications. While Docker Desktop provides basic container management, I wanted something more powerful—a unified dashboard that combines container orchestration, Git repository management, and infrastructure tooling in one place. That's how Dockyy was born."
 author: "Rifky Adni Putra"
 date: "2025-12-23"
 readTime: "4 min read"
-tags: ["Docker", "Cloudflare", "react", "pyhton", "framework", "open source"]
+tags: ["Docker", "Cloudflare", "React", "Python", "open source"]
 featured: false
 slug: "dockyy-intro"
 ---

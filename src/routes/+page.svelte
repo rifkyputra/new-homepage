@@ -1,456 +1,224 @@
 <script lang="ts">
-  import { fade } from "svelte/transition";
-  import { onMount, onDestroy } from "svelte";
-  import gsap from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-  import { ChevronRight, Linkedin, Github, Twitter } from "@lucide/svelte";
-  import {
-    Nav,
-    Footer,
-    ContactForm,
-  } from "$lib/components";
-  import hero from "$lib/assets/photo.png";
-  import tracehub from "$lib/assets/tracehub.png";
-  import placeholder from "$lib/assets/placeholder.jpg";
-  import { projects } from "$lib/data/projects";
-  import { services } from "$lib/data/services";
+  import { ArrowRight, ArrowUpRight, Download, Github, Linkedin, Mail } from "@lucide/svelte";
+  import ContactForm from "$lib/components/ContactForm.svelte";
+  import Seo from "$lib/components/Seo.svelte";
+  import photo from "$lib/assets/photo.webp";
+  import { caseStudies } from "$lib/data/caseStudies";
+  import { experience } from "$lib/data/experience";
+  import { formatDate } from "$lib/blog";
+  import { site } from "$lib/site";
+  import type { PageData } from "./$types";
 
-  // Register GSAP plugins
-  gsap.registerPlugin(ScrollTrigger);
+  let { data }: { data: PageData } = $props();
 
-  onMount(() => {
-    // Hero section animations
-    gsap.from(".hero-content", {
-      opacity: 0,
-      y: 50,
-      duration: 0.5,
-      ease: "power3.out",
-      delay: 0.2
-    });
-
-    gsap.from(".dev-toolbox-animation", {
-      opacity: 0,
-      y: 50,
-      duration: 1,
-      ease: "power3.out",
-      delay: 0.4
-    });
-
-    gsap.from(".profile-pict-animation", {
-      opacity: 0,
-      y: 50,
-      duration: 1.2,
-      ease: "power3.out",
-      delay: 0.58
-    });
-
-    gsap.to(".profile-pict-animation", {
-      scrollTrigger: {
-        trigger: ".hero-content",
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-      },
-      scale: 0.4,
-      ease: "none"
-    });
-
-    const sections = [".case-studies-section", ".services-section", ".recent-work-section", ".contact-section"];
-    sections.forEach(selector => {
-      gsap.from(selector, {
-        scrollTrigger: {
-          trigger: selector,
-          start: "top 80%",
-          end: "top 20%",
-          toggleActions: "play none none reverse"
-        },
-        opacity: 0,
-        y: 60,
-        duration: 1,
-        ease: "power3.out"
-      });
-    });
-
-    // Cycle through "Worked with" logos
-    const logoElements = gsap.utils.toArray<HTMLElement>('.worked-with-logo');
-    if (logoElements.length > 0) {
-      gsap.to(logoElements, {
-        opacity: 0.5,
-        duration: 0.5,
-        stagger: {
-          each: 0.4,
-          repeat: -1,
-          yoyo: false,
-          repeatDelay: 1.4
-        },
-        keyframes: {
-          "0%": { opacity: 0.9, scale: 1 },
-          "100%": { opacity: 0.6, scale: 1 }
-        }
-      });
-    }
-
-    // Staggered animations for case studies
-    gsap.from(".case-study-item", {
-      scrollTrigger: {
-        trigger: ".case-studies-section",
-        start: "top 80%",
-        toggleActions: "play none none reverse"
-      },
-      opacity: 0,
-      y: 60,
-      duration: 1,
-      stagger: 0.3,
-      ease: "power3.out"
-    });
-
-    // Animate case study images with parallax
-    gsap.utils.toArray<HTMLElement>('.case-study-image').forEach((img, index) => {
-      gsap.to(img, {
-        scrollTrigger: {
-          trigger: img,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-        y: index % 2 === 0 ? -50 : 50,
-        ease: "none"
-      });
-    });
-
- 
-
-    // Animate services cards on hover
-    gsap.utils.toArray<HTMLElement>('.service-card').forEach(card => {
-      const icon = card.querySelector('.service-icon');
-      const title = card.querySelector('.service-title');
-      
-      card.addEventListener('mouseenter', () => {
-        gsap.to(icon, { scale: 1.2, rotation: 360, duration: 0.6, ease: "back.out(1.7)" });
-        gsap.to(title, { x: 10, duration: 0.3, ease: "power2.out" });
-      });
-      
-      card.addEventListener('mouseleave', () => {
-        gsap.to(icon, { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(1.7)" });
-        gsap.to(title, { x: 0, duration: 0.3, ease: "power2.out" });
-      });
-    });
-
-    // Animate "Let's get started" button
-    const ctaButton = document.querySelector('.cta-button');
-    if (ctaButton) {
-      gsap.to(ctaButton, {
-        scale: 1.005,
-        duration: 1.5,
-        ease: "power2.inOut",
-        yoyo: true,
-        repeat: -1
-      });
-    }
-
-    // Animate tech tags in services
-    gsap.utils.toArray<HTMLElement>('.tech-tag').forEach((tag, index) => {
-      gsap.from(tag, {
-        scrollTrigger: {
-          trigger: tag,
-          start: "top 90%",
-          toggleActions: "play none none reverse"
-        },
-        opacity: 0,
-        scale: 0.8,
-        duration: 0.5,
-        delay: index * 0.1,
-        ease: "back.out(1.7)"
-      });
-    });
-
-    // Parallax background effect for hero
-    gsap.to(".hero-section", {
-      scrollTrigger: {
-        trigger: ".hero-section",
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-      },
-      backgroundPosition: "50% 100%",
-      ease: "none"
-    });
-  });
-
-  onDestroy(() => {
-    ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-  });
-
-  // Get latest 2 projects for recent work
-  const recentWork = projects.slice(0, 2);
-
-  // Dummy case studies data
-  const caseStudies = [
-    {
-      title: "TraceHub",
-      description: "warehouse management platform increasing traceability from raw materials to end products, enhancing transparency and efficiency in supply chain operations.",
-      tag: "Supply Chain",
-      tagColor: "#ffa217",
-      tagBg: "#fff6e9",
-      buttonColor: "#ffa217",
-      image: tracehub
-    },
-    {
-      title: "LearnCopilot",
-      description: "Interactive learning platform with live classes, progress tracking, and AI-powered personalized learning paths for students.",
-      tag: "EdTech",
-      tagColor: "#000aff",
-      tagBg: "#d0e6ff",
-      buttonColor: "#000aff",
-      image: placeholder
-    },
-    {
-      title: "Medical AI ",
-      description: "AI-driven diagnostic tool assisting healthcare professionals in analyzing medical images for faster and more accurate diagnoses.",
-      tag: "Healthcare",
-      tagColor: "#2ab090",
-      tagBg: "#e0fff8",
-      buttonColor: "#2ab090",
-      image: placeholder
-    }
+  const facts = [
+    { value: "6+ yrs", label: "shipping production software since 2020" },
+    { value: "SG · ID", label: "remote for Singapore teams, onsite in Jakarta" },
+    { value: "500+", label: "daily users on an offline-first field app" },
+    { value: "64★", label: "on postlab, an open-source server TUI" },
   ];
 
-  const companyLogos = [
-    { name: "Jira", opacity: 1 },
-    { name: "Convex", opacity: 0.5 },
-    { name: "OpenCode", opacity: 0.5 },
-    { name: "OpenRouter", opacity: 0.5 },
-    { name: "Claude", opacity: 0.5 },
-    { name: "GitHub Copilot", opacity: 0.5 },
-    { name: "Google Cloud", opacity: 0.5 },
-    { name: "Firebase", opacity: 0.5 },
-    { name: "Bun", opacity: 0.5 },
-    { name: "Supabase", opacity: 0.5 },
-    { name: "Cloudflare", opacity: 0.5 },
-    { name: "AWS", opacity: 0.5 }
-
-  ];
+  const isExternal = (href: string) => href.startsWith("http");
 </script>
 
-<div class="relative bg-black">
-  <!-- Navigation -->
-   
-      <Nav />
-  
+<Seo />
 
-  <!-- Hero Section -->
-  <section class="hero-section relative bg-gradient-to-b from-[#080808] to-[#0a0a0a] min-h-[700px] overflow-hidden">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-      <div class="relative pt-24 pb-20 lg:pt-32 lg:pb-28">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <!-- Left content -->
-          <div class="hero-content space-y-8 text-white">
-            <div class="space-y-4">
-              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-['Raleway'] leading-tight">
-                Rifky Adni Putra
-              </h1>
-              <p class="text-[#9c9c9c] text-sm sm:text-base leading-relaxed max-w-lg font-['IBM_Plex_Mono']">
-                Senior full-stack developer working on AI R&D at Micromeet — building an AI Command Centre, agent-based cowork tooling, and the LLM pipelines behind them. Based in Indonesia, working with global teams.
-              </p>
-            </div>
-            
-            <a 
-              href="#contact"
-              class="cta-button inline-flex items-center gap-2 px-12 py-4 bg-[#3f8e00] hover:bg-[#2d6600] border border-[#62ba1b] rounded text-white font-bold font-['IBM_Plex_Mono'] text-base shadow-[0px_8px_30px_0px_rgba(63,142,0,0.5)] transition-all duration-300"
-            >
-              Let's get started
-              <ChevronRight class="w-4 h-4" />
-            </a>
-          </div>
+<!-- Hero -->
+<section class="border-b border-line">
+  <div class="container-page grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_auto] lg:gap-16 lg:py-28">
+    <div class="reveal order-2 lg:order-1">
+      <p class="eyebrow">{site.title} · AI R&amp;D at Micromeet</p>
+      <h1 class="mt-4 text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-6xl">
+        I build software that holds up after the demo.
+      </h1>
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        I'm Rifky, a full-stack engineer in Indonesia. At Micromeet I build AI tools that help doctors and
+        hospital admin teams get through work faster. On my own time I build infrastructure in Rust and
+        measure it before I make claims about it.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#work" class="btn btn-primary">See selected work <ArrowRight class="h-4 w-4" /></a>
+        <a href={site.resume} class="btn btn-secondary"><Download class="h-4 w-4" /> Résumé</a>
+      </div>
+      <div class="mt-6 flex items-center gap-1 -ml-3">
+        <a href={site.social.github} class="btn btn-ghost !px-3" aria-label="GitHub" target="_blank" rel="me noopener"><Github class="h-5 w-5" /></a>
+        <a href={site.social.linkedin} class="btn btn-ghost !px-3" aria-label="LinkedIn" target="_blank" rel="me noopener"><Linkedin class="h-5 w-5" /></a>
+        <a href="mailto:{site.email}" class="btn btn-ghost !px-3" aria-label="Email"><Mail class="h-5 w-5" /></a>
+      </div>
+    </div>
+    <div class="reveal order-1 lg:order-2">
+      <img
+        src={photo}
+        alt="Portrait of Rifky Adni Putra"
+        width="480"
+        height="433"
+        class="h-24 w-24 rounded-full border border-line object-cover sm:h-32 sm:w-32 lg:h-72 lg:w-72"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
 
-          <!-- Right content - Hero image -->
-          <div class="flex justify-center lg:justify-end profile-pict-animation">
-            <div class="relative w-[280px] h-[280px] sm:w-[350px] sm:h-[350px] rounded-full overflow-hidden">
-              <img src={hero} alt="Profile" class="w-full h-full object-cover" />
-            </div>
-          </div>
+  <div class="container-page pb-12 sm:pb-16">
+    <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-4">
+      {#each facts as fact}
+        <div class="bg-bg p-4 sm:p-5">
+          <dt class="sr-only">{fact.label}</dt>
+          <dd class="font-mono text-xl font-semibold text-fg sm:text-2xl">{fact.value}</dd>
+          <dd class="mt-1 text-sm leading-snug text-muted">{fact.label}</dd>
         </div>
+      {/each}
+    </dl>
+  </div>
+</section>
 
-        <!-- Worked with section -->
-        <div class="mt-16 sm:mt-20 dev-toolbox-animation">
-          <p class="text-white text-sm font-['IBM_Plex_Mono'] mb-6">Worked with: </p>
-          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-            {#each companyLogos as logo}
-              <div 
-                class="worked-with-logo border border-[#1b1b1b] rounded-lg h-[50px] flex items-center justify-center px-2"
-              >
-                <span class="text-white text-sm font-['IBM_Plex_Mono']">{logo.name}</span>
-              </div>
-            {/each}
-          </div>
-        </div>
-      </div>
-    </div>
-    </section>
-
-  <!-- Case Studies Section -->
-  <section class="case-studies-section py-20 lg:py-32 bg-[#0a0a0a] relative">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl relative z-10">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-['Raleway'] text-white mb-4">
-          Case Studies
-        </h2>
-        <p class="text-[#9c9c9c] text-sm sm:text-base max-w-2xl mx-auto font-['IBM_Plex_Mono']">
-          Solving real problems with innovative solutions.<br />
-          Each project represents a unique challenge overcome through careful planning and execution.
-        </p>
-      </div>
-
-      <div class="space-y-20">
-        {#each caseStudies as study, index}
-          <div class="case-study-item grid grid-cols-1 md:grid-cols-2 gap-8 items-center" class:md:flex-row-reverse={index % 2 === 1}>
-            <div class="case-study-image relative group" class:md:order-2={index % 2 === 1}>
-              <div class="absolute inset-0 bg-gradient-to-r from-white/5 to-transparent rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              <div class="aspect-[3/2] rounded-xl overflow-hidden shadow-2xl relative border border-white/5 group-hover:border-white/20 transition-all duration-500 bg-[#111]">
-                <img src={study.image} alt={study.title} class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" />
-              </div>
-            </div>
-            
-            <div class={`space-y-4 ${index % 2 === 1 ? 'md:order-1' : ''}`}>
-              <span 
-                class="inline-block px-4 py-1 rounded-full text-xs font-bold font-['IBM_Plex_Mono']"
-                style="color: {study.tagColor}; border: 1px solid {study.tagColor}40"
-              >
-                {study.tag}
-              </span>
-              <h3 class="text-2xl lg:text-3xl font-extrabold font-['Raleway'] text-white">
-                {study.title}
-              </h3>
-              <p class="text-[#9c9c9c] text-sm leading-relaxed font-['IBM_Plex_Mono']">
-                {study.description}
-              </p>
-              <button 
-                class="inline-flex items-center gap-2 px-6 py-2 rounded text-white font-bold font-['IBM_Plex_Mono'] text-sm shadow-lg transition-all duration-300 hover:shadow-xl"
-                style="background: {study.buttonColor}; box-shadow: 0px 8px 30px 0px {study.buttonColor}1a"
-                onclick={() => {
-                  document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-              >
-                Request Case Study
-                <ChevronRight class="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        {/each}
-      </div>
-      </div>
-    </section>
-
-  <!-- Services Section -->
-  <section class="services-section py-20 lg:py-32 bg-[#080808]">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-['Raleway'] text-white mb-4">
-          Services
-        </h2>
-        <p class="text-[#9c9c9c] text-sm sm:text-base max-w-2xl mx-auto font-['IBM_Plex_Mono']">
-          Professional development services tailored to your needs.<br />
-          Let's build something amazing together.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-        {#each services as service, index}
-          <div 
-            class="service-card relative border border-[#484848] rounded-lg p-8 hover:border-[#3f8e00] transition-all duration-300"
-            in:fade={{ duration: 600, delay: index * 100 }}
-          >
-            <div class="flex items-center gap-4 mb-4">
-              <div class="service-icon p-3 bg-[#3f8e00]/20 rounded-lg">
-                <svelte:component this={service.icon} class="w-6 h-6 text-[#3f8e00]" />
-              </div>
-              <h3 class="service-title text-xl font-bold font-['Raleway'] text-white">{service.title}</h3>
-            </div>
-            
-            <p class="text-[#9c9c9c] text-sm font-['IBM_Plex_Mono'] leading-relaxed mb-4">
-              {service.description}
-            </p>
-
-            <div class="flex flex-wrap gap-2">
-              {#each service.technologies.slice(0, 4) as tech}
-                <span class="tech-tag px-2 py-1 bg-white/10 rounded text-xs font-['IBM_Plex_Mono'] text-white/70">
-                  {tech}
-                </span>
-              {/each}
-            </div>
-          </div>
-        {/each}
-      </div>
-    </div>
-  </section>
-
-  <!-- Recent Work Section -->
-  <section class="recent-work-section py-20 lg:py-32 bg-[#0a0a0a] relative border-t border-white/5">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl relative z-10">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-['Raleway'] text-white mb-4">
-          Recent Work
-        </h2>
-        <p class="text-[#9c9c9c] text-sm sm:text-base max-w-2xl mx-auto font-['IBM_Plex_Mono']">
-          Latest projects showcasing my expertise in full-stack development.<br />
-          Check out my projects page for more.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-        {#each recentWork as work, index}
-          <div class="group space-y-6 p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300 shadow-xl" in:fade={{ duration: 600, delay: index * 100 }}>
-            <div class="aspect-[3/2] rounded-xl overflow-hidden shadow-2xl bg-[#111] border border-white/5 flex items-center justify-center relative">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-              <span class="text-[#9c9c9c] font-['IBM_Plex_Mono'] text-sm group-hover:scale-110 transition-transform duration-500 z-10">Project Preview</span>
-            </div>
-            <div class="space-y-4">
-              <h3 class="text-2xl font-extrabold font-['Raleway'] text-white group-hover:text-[#62ba1b] transition-colors duration-300">
-                {work.title}
-              </h3>
-              <p class="text-[#9c9c9c] text-sm font-['IBM_Plex_Mono'] leading-relaxed">
-                {work.description}
-              </p>
-              <div class="flex flex-wrap gap-2">
-                {#each work.technologies.slice(0, 4) as tech}
-                  <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-['IBM_Plex_Mono'] text-[#9c9c9c]">
-                    {tech}
-                  </span>
-                {/each}
-              </div>
-              <button class="inline-flex items-center gap-2 px-6 py-2 bg-[#3f8e00] hover:bg-[#2d6600] border border-[#62ba1b] rounded text-white font-bold font-['IBM_Plex_Mono'] text-sm shadow-[0px_8px_30px_0px_rgba(63,142,0,0.3)] transition-all duration-300">
-                Know more
-                <ChevronRight class="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        {/each}
-      </div>
-    </div>
-  </section>
-
-  <!-- Get In Touch Section -->
-  <section id="contact" class="contact-section py-20 lg:py-32 bg-[#080808]">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-2xl">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-['Raleway'] text-white mb-4">
-          Get In Touch
-        </h2>
-        <p class="text-[#9c9c9c] text-sm sm:text-base max-w-xl mx-auto font-['IBM_Plex_Mono']">
-          Have a project in mind? Let's discuss how I can help bring your ideas to life.
-        </p>
-      </div>
-
-      <ContactForm class="max-w-md mx-auto" />
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-[#1b1b1b] py-6">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-center text-[#9c9c9c] text-sm font-['IBM_Plex_Mono']">
-        &copy; {new Date().getFullYear()} Rifky Adni Putra. All rights reserved.
+<!-- Selected work -->
+<section id="work" class="border-b border-line py-16 sm:py-24">
+  <div class="container-page">
+    <div class="max-w-2xl">
+      <p class="eyebrow">Selected work</p>
+      <h2 class="mt-3 text-3xl font-bold sm:text-4xl">Case studies</h2>
+      <p class="mt-4 text-muted">
+        The problem, what I built, and what came out of it. Numbers are measured, and the caveats stay in.
       </p>
     </div>
-  </footer>
-</div>
+
+    <div class="mt-12 space-y-8 sm:space-y-10">
+      {#each caseStudies as cs, i}
+        <article class="card overflow-hidden" aria-labelledby="cs-{cs.slug}">
+          <div class="grid {cs.image ? 'lg:grid-cols-[1.1fr_1fr]' : ''}">
+            <div class="p-6 sm:p-8 {cs.image && i % 2 === 1 ? 'lg:order-2' : ''}">
+              <p class="font-mono text-xs text-subtle">{cs.kind}</p>
+              <h3 id="cs-{cs.slug}" class="mt-2 text-2xl font-bold sm:text-3xl">{cs.title}</h3>
+              <p class="mt-3 text-base leading-relaxed text-fg/90 sm:text-lg">{cs.summary}</p>
+
+              <div class="mt-6 grid gap-6 {cs.image ? '' : 'md:grid-cols-3'}">
+                <div>
+                  <h4 class="text-sm font-semibold text-fg">Problem</h4>
+                  <p class="mt-2 text-sm leading-relaxed text-muted">{cs.problem}</p>
+                </div>
+                <div>
+                  <h4 class="text-sm font-semibold text-fg">What I built</h4>
+                  <ul class="mt-2 space-y-2 text-sm leading-relaxed text-muted">
+                    {#each cs.built as item}
+                      <li class="flex gap-2"><span aria-hidden="true" class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"></span>{item}</li>
+                    {/each}
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="text-sm font-semibold text-fg">Outcome</h4>
+                  <ul class="mt-2 space-y-2 text-sm leading-relaxed text-muted">
+                    {#each cs.result as item}
+                      <li class="flex gap-2"><span aria-hidden="true" class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"></span>{item}</li>
+                    {/each}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-2">
+                {#each cs.stack as tech}<span class="tag">{tech}</span>{/each}
+              </div>
+
+              {#if cs.links.length}
+                <div class="mt-6 flex flex-wrap gap-3">
+                  {#each cs.links as link, j}
+                    <a
+                      href={link.href}
+                      class="btn {j === 0 ? 'btn-primary' : 'btn-secondary'}"
+                      target={isExternal(link.href) ? "_blank" : undefined}
+                      rel={isExternal(link.href) ? "noopener" : undefined}
+                    >
+                      {link.label}
+                      {#if isExternal(link.href)}<ArrowUpRight class="h-4 w-4" />{:else}<ArrowRight class="h-4 w-4" />{/if}
+                    </a>
+                  {/each}
+                </div>
+              {:else}
+                <p class="mt-6 font-mono text-xs text-subtle">Private codebase, walkthrough on request.</p>
+              {/if}
+            </div>
+
+            {#if cs.image}
+              <div class="flex items-center border-t border-line bg-surface-2 p-4 sm:p-6 lg:border-t-0 {i % 2 === 1 ? 'lg:order-1 lg:border-r' : 'lg:border-l'}">
+                <img src={cs.image.src} alt={cs.image.alt} loading="lazy" class="h-auto w-full rounded-lg {cs.image.light ? 'bg-white p-2 sm:p-3' : ''}" />
+              </div>
+            {/if}
+          </div>
+        </article>
+      {/each}
+    </div>
+
+    <div class="mt-10">
+      <a href="/my-projects" class="btn btn-secondary">All projects <ArrowRight class="h-4 w-4" /></a>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience" class="border-b border-line py-16 sm:py-24">
+  <div class="container-page grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+    <div>
+      <p class="eyebrow">Experience</p>
+      <h2 class="mt-3 text-3xl font-bold sm:text-4xl">Where I've worked</h2>
+      <p class="mt-4 text-muted">Healthcare, government, HR tech, field services and mining, in Indonesia and Singapore.</p>
+      <a href={site.resume} class="btn btn-secondary mt-6"><Download class="h-4 w-4" /> Full résumé (PDF)</a>
+    </div>
+    <ol class="relative space-y-8 border-l border-line pl-6 sm:pl-8">
+      {#each experience as job}
+        <li class="relative">
+          <span aria-hidden="true" class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-bg bg-line-strong sm:-left-[37px]"></span>
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <div>
+              <h3 class="font-semibold text-fg">{job.role}</h3>
+              <p class="text-sm text-muted">{job.company} · {job.place}</p>
+            </div>
+            <p class="shrink-0 font-mono text-xs text-subtle">{job.period}</p>
+          </div>
+          <ul class="mt-2 space-y-1 text-sm leading-relaxed text-muted">
+            {#each job.highlights as h}<li>{h}</li>{/each}
+          </ul>
+        </li>
+      {/each}
+    </ol>
+  </div>
+</section>
+
+<!-- Writing -->
+<section class="border-b border-line py-16 sm:py-24">
+  <div class="container-page">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow">Writing</p>
+        <h2 class="mt-3 text-3xl font-bold sm:text-4xl">Recent posts</h2>
+      </div>
+      <a href="/blog" class="btn btn-ghost">All posts <ArrowRight class="h-4 w-4" /></a>
+    </div>
+    <ul class="mt-8 divide-y divide-line border-y border-line">
+      {#each data.posts as post}
+        <li>
+          <a href="/blog/{post.slug}" class="group flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:gap-8">
+            <time datetime={post.metadata.date} class="shrink-0 font-mono text-xs text-subtle sm:w-36">{formatDate(post.metadata.date)}</time>
+            <span>
+              <span class="font-semibold text-fg group-hover:text-accent">{post.metadata.title}</span>
+              <span class="mt-1 line-clamp-2 block text-sm text-muted">{post.metadata.excerpt}</span>
+            </span>
+          </a>
+        </li>
+      {/each}
+    </ul>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-16 sm:py-24">
+  <div class="container-page grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2 class="mt-3 text-3xl font-bold sm:text-4xl">Get in touch</h2>
+      <p class="mt-4 text-muted">
+        Roles, collaborations, or questions about something I wrote. The form goes straight to my inbox, or email me at
+        <a class="text-link" href="mailto:{site.email}">{site.email}</a>.
+      </p>
+    </div>
+    <ContactForm />
+  </div>
+</section>

@@ -1,164 +1,84 @@
 <script lang="ts">
-  import { Calendar, Clock, ArrowLeft, Share2, ChevronUp } from "@lucide/svelte";
-  import { fade } from "svelte/transition";
+  import { ArrowLeft, ArrowUp, Share2, Check } from "@lucide/svelte";
+  import Seo from "$lib/components/Seo.svelte";
   import { formatDate } from "$lib/blog";
   import type { PageData } from "./$types";
-  import { Nav, GradientBackground } from "$lib/components";
 
-  interface Props {
-    data: PageData;
-  }
+  let { data }: { data: PageData } = $props();
 
-  let { data }: Props = $props();
-
-  const { post } = data;
+  const post = $derived(data.post);
 
   let showBackToTop = $state(false);
+  let copied = $state(false);
 
   $effect(() => {
-    const handleScroll = () => {
-      showBackToTop = window.scrollY > 300;
-    };
-
-    window.addEventListener('scroll', handleScroll);
-
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => (showBackToTop = window.scrollY > 600);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   });
+
+  async function share() {
+    const url = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: post.metadata.title, text: post.metadata.excerpt, url });
+      } catch {
+        /* dismissed */
+      }
+      return;
+    }
+    await navigator.clipboard.writeText(url);
+    copied = true;
+    setTimeout(() => (copied = false), 2000);
+  }
 </script>
 
-<svelte:head>
-  <title>{post.metadata.title} - Rifky Putra</title>
-  <meta name="description" content={post.metadata.excerpt} />
-  <meta property="og:title" content={post.metadata.title} />
-  <meta property="og:description" content={post.metadata.excerpt} />
-  <meta property="og:type" content="article" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={post.metadata.title} />
-  <meta name="twitter:description" content={post.metadata.excerpt} />
-</svelte:head>
+<Seo title={post.metadata.title} description={post.metadata.excerpt} type="article" />
 
-<GradientBackground class="min-h-screen text-white">
-  <!-- Navigation -->
-  <div class="flex justify-center pt-8">
-    <Nav />
-  </div>
+<article class="container-page py-10 sm:py-14">
+  <div class="mx-auto max-w-3xl">
+    <a href="/blog" class="inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-fg">
+      <ArrowLeft class="h-4 w-4" /> All posts
+    </a>
 
-  <!-- Main Content -->
-  <main class="container mx-auto px-6 py-12">
-    <!-- Back Button -->
-    <div class="mb-8" in:fade={{ duration: 600 }}>
-      <a
-        href="/blog"
-        class="inline-flex items-center gap-2 text-gray-300 hover:text-gray-200 transition-colors"
-      >
-        <ArrowLeft class="w-4 h-4" />
-        Back to Blog
-      </a>
+    <header class="mt-6 border-b border-line pb-8">
+      <div class="flex flex-wrap gap-1.5">
+        {#each post.metadata.tags as tag}<span class="tag">{tag}</span>{/each}
+      </div>
+      <h1 class="mt-5 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">{post.metadata.title}</h1>
+      <p class="mt-5 text-lg leading-relaxed text-muted">{post.metadata.excerpt}</p>
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+        <p class="font-mono text-xs text-subtle">
+          <time datetime={post.metadata.date}>{formatDate(post.metadata.date)}</time> · {post.metadata.readTime} · {post.metadata.author}
+        </p>
+        <button type="button" class="btn btn-secondary !min-h-10 text-sm" onclick={share}>
+          {#if copied}<Check class="h-4 w-4" /> Link copied{:else}<Share2 class="h-4 w-4" /> Share{/if}
+        </button>
+      </div>
+    </header>
+
+    <div
+      class="prose prose-invert mt-10 max-w-none prose-headings:scroll-mt-20 prose-headings:font-bold prose-headings:tracking-tight prose-p:text-[#d4d4d8] prose-li:text-[#d4d4d8] prose-a:text-accent prose-a:underline-offset-2 prose-strong:text-fg prose-code:font-normal prose-code:before:content-none prose-code:after:content-none prose-pre:border prose-pre:border-line prose-pre:bg-surface prose-img:rounded-lg prose-img:bg-white prose-img:p-2 prose-table:block prose-table:overflow-x-auto prose-th:text-fg sm:prose-lg"
+    >
+      <post.component />
     </div>
 
-    <!-- Article Header -->
-    <article class="max-w-4xl mx-auto">
-      <header class="mb-12" in:fade={{ duration: 800, delay: 200 }}>
-        <div class="flex flex-wrap gap-2 mb-4">
-          {#each post.metadata.tags as tag}
-            <span
-              class="px-3 py-1 bg-slate-500/30 text-gray-200 rounded-full text-sm"
-            >
-              {tag}
-            </span>
-          {/each}
-        </div>
+    <footer class="mt-16 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+      <a href="/blog" class="btn btn-secondary"><ArrowLeft class="h-4 w-4" /> All posts</a>
+      <p class="text-sm text-muted">
+        Questions or corrections? <a href="/contact" class="text-link">Get in touch</a>.
+      </p>
+    </footer>
+  </div>
+</article>
 
-        <h1
-          class="text-3xl md:text-5xl font-bold mb-6 leading-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent"
-        >
-          {post.metadata.title}
-        </h1>
-
-        <p class="text-xl text-gray-300 mb-8 leading-relaxed">
-          {post.metadata.excerpt}
-        </p>
-
-        <div
-          class="flex items-center justify-between flex-wrap gap-4 pb-8 border-b border-white/20"
-        >
-          <div class="flex items-center gap-6 text-gray-300">
-            <div class="flex items-center gap-2">
-              <Calendar class="w-5 h-5" />
-              <span>{formatDate(post.metadata.date)}</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <Clock class="w-5 h-5" />
-              <span>{post.metadata.readTime}</span>
-            </div>
-            <span>By {post.metadata.author}</span>
-          </div>
-
-          <button
-            class="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg transition-colors"
-            onclick={() => {
-              if (navigator.share) {
-                navigator.share({
-                  title: post.metadata.title,
-                  text: post.metadata.excerpt,
-                  url: window.location.href,
-                });
-              } else {
-                navigator.clipboard.writeText(window.location.href);
-              }
-            }}
-          >
-            <Share2 class="w-4 h-4" />
-            Share
-          </button>
-        </div>
-      </header>
-
-      <!-- Article Content -->
-      <div
-        class="prose prose-invert prose-lg max-w-none prose-headings:text-white prose-p:text-gray-300 prose-a:text-gray-300 prose-strong:text-white prose-code:text-gray-300 prose-pre:bg-slate-800 prose-pre:border prose-pre:border-white/20"
-        in:fade={{ duration: 800, delay: 400 }}
-      >
-        {#if post.component}
-          <post.component />
-        {/if}
-      </div>
-
-      <!-- Navigation -->
-      <footer class="mt-16 pt-8 border-t border-white/20">
-        <div class="flex justify-between items-center">
-          <a
-            href="/blog"
-            class="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 rounded-lg transition-colors font-semibold"
-          >
-            <ArrowLeft class="w-4 h-4" />
-            Back to Blog
-          </a>
-
-          <div class="text-center">
-            <p class="text-gray-400 mb-2">Enjoyed this article?</p>
-            <a
-              href="/contact"
-              class="text-gray-200 hover:text-white transition-colors font-semibold"
-            >
-              Follow me for more content
-            </a>
-          </div>
-        </div>
-      </footer>
-    </article>
-  </main>
-
-  <!-- Back to Top Button -->
-  {#if showBackToTop}
-    <button
-      class="fixed bottom-8 right-8 bg-white/10 hover:bg-white/20 text-white p-3 rounded-full transition-all duration-300 z-50"
-      onclick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-    >
-      <ChevronUp class="w-6 h-6" />
-    </button>
-  {/if}
-</GradientBackground>
-
-<style>
-</style>
+{#if showBackToTop}
+  <button
+    type="button"
+    class="fixed bottom-5 right-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-surface-2 text-fg shadow-lg hover:border-muted"
+    onclick={() => window.scrollTo({ top: 0 })}
+    aria-label="Back to top"
+  >
+    <ArrowUp class="h-5 w-5" />
+  </button>
+{/if}

@@ -1,28 +1,200 @@
 @import 'tailwindcss';
 
-/* Import fonts */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap');
+/* Self-hosted fonts (no third-party font requests) */
+@import '@fontsource-variable/inter';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/600.css';
 
-/* Import custom color palette */
+/* Legacy palette, still used by the /design-system page and older components */
 @import '$lib/styles/colors.css';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
-/* Set font families */
-:root {
-  --font-mono: 'IBM Plex Mono', monospace;
-  --font-sans: 'Nunito', sans-serif;
+/*
+ * Design tokens. One dark theme, one accent.
+ * - bg / surface / surface-2: page, card, raised element
+ * - line: borders and dividers
+ * - fg / muted / subtle: text, ordered by emphasis (all >= 4.5:1 on bg)
+ * - accent: brand green; text on accent uses accent-ink
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: #0a0a0a;
+  --color-surface: #121212;
+  --color-surface-2: #1a1a1a;
+  --color-line: #2a2a2a;
+  --color-line-strong: #3a3a3a;
+  --color-fg: #f4f4f5;
+  --color-muted: #a1a1aa;
+  --color-subtle: #8b8b94;
+  --color-accent: #62ba1b;
+  --color-accent-strong: #7dd33a;
+  --color-accent-ink: #0b1a00;
+  --color-accent-soft: rgb(98 186 27 / 0.12);
 }
 
-body {
-  font-family: var(--font-sans);
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Anchor targets clear the sticky header */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
 }
 
-code, pre, .font-mono {
-  font-family: var(--font-mono);
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-page { padding-inline: 2rem; }
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    border: 1px solid transparent;
+    transition: background-color 150ms, border-color 150ms, color 150ms;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  .btn-primary:hover { background: var(--color-accent-strong); }
+  .btn-secondary {
+    background: var(--color-surface-2);
+    border-color: var(--color-line-strong);
+    color: var(--color-fg);
+  }
+  .btn-secondary:hover { border-color: var(--color-muted); }
+  .btn-ghost {
+    color: var(--color-muted);
+  }
+  .btn-ghost:hover { color: var(--color-fg); background: var(--color-surface-2); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 0.875rem;
+    transition: border-color 150ms;
+  }
+  .card-hover:hover { border-color: var(--color-line-strong); }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-line);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+
+  .text-link {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-color: rgb(98 186 27 / 0.4);
+    text-underline-offset: 3px;
+  }
+  .text-link:hover { text-decoration-color: currentColor; }
+
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 0.5rem;
+    color: var(--color-fg);
+    font-size: 1rem; /* 16px stops iOS zoom on focus */
+  }
+  .field::placeholder { color: var(--color-subtle); }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgb(98 186 27 / 0.25);
+  }
+
+  .reveal {
+    animation: reveal 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
 }
 
-.sprose, .prose {
-  font-family: var(--font-sans);
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -9,7 +9,7 @@ const config = {
 	// for more information about preprocessors
 	preprocess: [vitePreprocess(), mdsvex()],
 	kit: {
-		adapter: staticAdapter({ fallback: 'index.html' })
+		adapter: staticAdapter({ fallback: '404.html' })
 	},
 	extensions: ['.svelte', '.svx'],
 	compilerOptions: { runes: true }

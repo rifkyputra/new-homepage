@@ -1,9 +1,12 @@
 <script lang="ts">
+  import Seo from "$lib/components/Seo.svelte";
   import { Button, Chip, Text, Alert, Card } from '$lib/components';
 
   let selectedChip = 'primary';
   let showAlert = true;
 </script>
+
+<Seo title="Design system" noindex />
 
 <div class="min-h-screen bg-gradient-to-br from-[rgba(37,80,122,0.9)] via-[rgba(6,86,112,0.9)] via-25% via-[rgba(0,85,102,0.9)] via-50% via-[rgba(0,119,136,0.9)] via-75% to-[rgba(0,153,170,0.9)] text-white p-8">
   <div class="max-w-6xl mx-auto space-y-12">

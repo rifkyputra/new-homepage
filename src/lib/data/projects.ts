@@ -1,4 +1,14 @@
-export const projects = [
+export interface Project {
+  title: string;
+  description: string;
+  technologies: string[];
+  github?: string;
+  demo?: string;
+  status: "personal" | "community" | "proprietary";
+  date: string;
+}
+
+export const projects: Project[] = [
   {
     title: "Gnomix",
     description:
@@ -19,8 +29,8 @@ export const projects = [
   {
     title: "Indokorpus",
     description:
-      "An Indonesian-language corpus library of public-domain books and transcripts, with an editorial review queue and a RAG research agent over the corpus. Ships alongside GlasTakar, a pharmacy-domain LLM benchmark whose answer keys are signed off by licensed pharmacists.",
-    technologies: ["TypeScript", "Postgres", "RAG", "LLM Evals"],
+      "An Indonesian-language corpus library of public-domain books and transcripts, with an editorial review queue and a RAG research agent over the corpus.",
+    technologies: ["TypeScript", "Postgres", "RAG"],
     demo: "https://indokorpus.withdevlyn.com/",
     status: "personal",
     date: "2026",
@@ -35,26 +45,27 @@ export const projects = [
     date: "2025",
   },
   {
-    title: "Medical AI Assistant",
+    title: "kuadrat",
     description:
-      "Built a medical triage assistant with FastAPI + LangGraph routing, MCP tools for interoperability, and a streaming React chat UI; delivers cholesterol/diabetes risk assessments, first-aid guidance, and WebSocket live responses backed by OpenRouter LLM.",
-    technologies: ["FastAPI", "LangGraph", "MCP", "React", "WebSocket", "OpenRouter"],
-    status: "personal",
-    date: "2025",
+      "Single-host deploy daemon on Podman Quadlet with systemd as the only supervisor: a six-stage deploy loop with automatic rollback, TLS via Caddy, a web UI and an MCP surface for agents. 25 MB of supervisor RAM for 10 containers vs 334 MB on Docker.",
+    technologies: ["Rust", "systemd", "Podman", "MCP"],
+    github: "https://github.com/rifkyputra/kuadrat",
+    demo: "/blog/kuadrat",
+    status: "community",
+    date: "2026",
   },
   {
     title: "Galeriee",
     description:
       "Full-stack collaborative gallery app with role-based authentication, ffmpeg compression, email invitations, and a serverless architecture.",
-    technologies: ["TanStack Start", "ffmpeg", "Cloudflare R2", "Turso"],
-    demo: "https://galeri.ee",
+    technologies: ["TanStack Start", "Convex", "ffmpeg", "Cloudflare R2", "Turso"],
     status: "personal",
     date: "2025",
   },
   {
     title: "Rifky Landing Page",
     description:
-      "A personal portfolio website built with SvelteKit, featuring multilingual greetings and modern UI design.",
+      "This site: prerendered SvelteKit on GitHub Pages, with a Cloudflare Worker for the contact form.",
     technologies: ["SvelteKit", "TypeScript", "Tailwind CSS", "Vite"],
     github: "https://github.com/rifkyputra/new-homepage",
     demo: "https://pir.my.id",
@@ -83,9 +94,8 @@ export const projects = [
   {
     title: "Dockyy",
     description:
-      "A modern Docker dashboard with Git integration, Docker Compose management, Cloudflare Tunnel support, and real-time container status.",
+      "A Docker dashboard with Git integration, Docker Compose management, Cloudflare Tunnel support, and real-time container status. Its lessons became kuadrat.",
     technologies: ["Docker", "React", "TypeScript", "Flask", "SQLAlchemy", "Turso", "Cloudflare Tunnel"],
-    github: "https://github.com/rifkyputra/dockyy",
     status: "personal",
     date: "2024",
   },
@@ -124,14 +134,14 @@ export const projects = [
   },
   {
     title: "Chat App",
-    description: "Chat App using grpc protocol with real-time messaging",
+    description: "Real-time chat app over gRPC.",
     technologies: ["gRPC", "Flutter", "Bloc"],
     status: "personal",
     date: "2022",
   },
   {
     title: "Hospital App",
-    description: "Hospital management app. freelance project from client",
+    description: "Hospital management app, freelance project for a client.",
     technologies: ["Flutter", "Bloc"],
     status: "proprietary",
     date: "2022",
@@ -139,7 +149,7 @@ export const projects = [
   {
     title: "Survey Website",
     description:
-      "Survey website for gathering employee feedback. Working as fulltime",
+      "Survey website for gathering employee feedback (full-time role).",
     technologies: ["React", "TypeScript"],
     status: "proprietary",
     date: "2022",

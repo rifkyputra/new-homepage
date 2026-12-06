@@ -4,7 +4,7 @@ excerpt: "Exploring the complex relationship between React's evolution, Server C
 author: "Rifky Adni Putra"
 date: "2025-10-16"
 readTime: "8 min read"
-tags: ["React", "Next.js", "Server Components", "web development", "framework"]
+tags: ["React", "Next.js", "Server Components", "web development"]
 featured: false
 slug: "react-future-nextjs-shadow"
 ---

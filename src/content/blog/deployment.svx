@@ -1,11 +1,11 @@
 ---
 title: "My Docker Deployment Strategy"
-excerpt: "latest favorite strategy regarding docker deployment on Ubuntu Server"
+excerpt: "How I deploy a microservices stack on one Ubuntu VPS: Docker Compose locally and in production, GitHub Actions builds, and Kubernetes manifests kept ready for when one server is not enough."
 author: "Rifky Adni Putra"
 date: "2025-12-10"
 readTime: "15 min read"
-tags: ["Docker", "Kubernetes", "Github", "Github Action", "Spring Boot", "microservice", "DevOps"]
-featured: true
+tags: ["Docker", "Kubernetes", "GitHub Actions", "Spring Boot", "microservices", "DevOps"]
+featured: false
 slug: "docker-deployment"
 ---
 
