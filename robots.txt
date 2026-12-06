@@ -1,3 +1,5 @@
 # allow crawling everything by default
 User-agent: *
-Disallow:
+Disallow: /design-system
+
+Sitemap: https://www.pir.my.id/sitemap.xml

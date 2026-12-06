@@ -4,30 +4,365 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		
-		<link rel="modulepreload" href="../_app/immutable/entry/start.8PAwxTmZ.js">
-		<link rel="modulepreload" href="../_app/immutable/chunks/YUDJIIBJ.js">
-		<link rel="modulepreload" href="../_app/immutable/chunks/shHbMULc.js">
-		<link rel="modulepreload" href="../_app/immutable/entry/app.CHTSdoRz.js">
+		<link href="../_app/immutable/assets/0.DuNH8rwz.css" rel="stylesheet">
+		<link rel="modulepreload" href="../_app/immutable/entry/start.C85oMLG7.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/a5x6GFOY.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/CiakiNki.js">
+		<link rel="modulepreload" href="../_app/immutable/entry/app.DDjGOVi1.js">
 		<link rel="modulepreload" href="../_app/immutable/chunks/DsnmJJEf.js">
-		<link rel="modulepreload" href="../_app/immutable/chunks/CtVMwyP8.js">
-		<link rel="modulepreload" href="../_app/immutable/chunks/zZQ8UGCn.js">
-		<link rel="modulepreload" href="../_app/immutable/chunks/DRytQvfY.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/Dv3uSxUC.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/DX9qRkOz.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/BvdHD4AF.js">
+		<link rel="modulepreload" href="../_app/immutable/nodes/0.CPoHFIO7.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/64Wkyg17.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/iNNmjpXe.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/7MsncE_5.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/C90JjZUf.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/4an8b6fp.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/BFStHraU.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/CXnWamIC.js">
+		<link rel="modulepreload" href="../_app/immutable/nodes/4.DYJUfk_I.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/DhmYKY4z.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/BADDgz3s.js"><!--[--><link rel="icon" href="/favicon.svg" type="image/svg+xml"/> <link rel="apple-touch-icon" href="/apple-touch-icon.png"/> <meta name="theme-color" content="#0a0a0a"/><!--]--><!--[--><meta name="description" content="How I deploy a microservices stack on one Ubuntu VPS: Docker Compose locally and in production, GitHub Actions builds, and Kubernetes manifests kept ready for when one server is not enough."/> <link rel="canonical" href="https://www.pir.my.id/blog/deployment"/> <!--[!--><!--]--> <meta property="og:site_name" content="Rifky Adni Putra"/> <meta property="og:type" content="article"/> <meta property="og:title" content="My Docker Deployment Strategy · Rifky Adni Putra"/> <meta property="og:description" content="How I deploy a microservices stack on one Ubuntu VPS: Docker Compose locally and in production, GitHub Actions builds, and Kubernetes manifests kept ready for when one server is not enough."/> <meta property="og:url" content="https://www.pir.my.id/blog/deployment"/> <meta property="og:image" content="https://www.pir.my.id/og.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:title" content="My Docker Deployment Strategy · Rifky Adni Putra"/> <meta name="twitter:description" content="How I deploy a microservices stack on one Ubuntu VPS: Docker Compose locally and in production, GitHub Actions builds, and Kubernetes manifests kept ready for when one server is not enough."/> <meta name="twitter:image" content="https://www.pir.my.id/og.png"/><!--]--><title>My Docker Deployment Strategy · Rifky Adni Putra</title>
 	</head>
 	<body data-sveltekit-preload-data="hover">
-		<div style="display: contents">
+		<div style="display: contents"><!--[--><!--[--><!----><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false" class="svelte-nbs0zk"><!--[!--><!--]--></section><!----> <!--[!--><a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink">Skip to content</a> <div class="flex min-h-dvh flex-col"><header class="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md supports-[backdrop-filter]:bg-bg/70"><div class="container-page flex h-16 items-center justify-between gap-4"><a href="/" class="-ml-1 inline-flex min-h-11 items-center px-1 font-mono text-sm font-semibold tracking-tight text-fg hover:text-accent">Rifky Adni Putra</a> <nav aria-label="Main" class="hidden md:block"><ul class="flex items-center gap-1"><!--[--><li><a href="/" class="rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-fg aria-[current=page]:text-fg aria-[current=page]:bg-surface-2">Home</a></li><li><a href="/my-projects" class="rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-fg aria-[current=page]:text-fg aria-[current=page]:bg-surface-2">Projects</a></li><li><a href="/blog" aria-current="page" class="rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-fg aria-[current=page]:text-fg aria-[current=page]:bg-surface-2">Writing</a></li><li><a href="/contact" class="rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-fg aria-[current=page]:text-fg aria-[current=page]:bg-surface-2">Contact</a></li><!--]--> <li class="ml-2"><a href="/Rifky_Putra_Resume.pdf" class="btn btn-secondary !min-h-9 !px-3 !py-1.5 text-sm">Résumé</a></li></ul></nav> <button type="button" class="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-fg hover:bg-surface-2 md:hidden" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><!--[!--><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon lucide lucide-menu h-5 w-5"><!--[--><!----><path d="M4 5h16"><!----></path><!----><!----><path d="M4 12h16"><!----></path><!----><!----><path d="M4 19h16"><!----></path><!----><!--]--><!----><!----></svg><!--]--></button></div> <!--[!--><!--]--></header><!----> <main id="main" class="flex-1"><!----><!----> <article class="container-page py-10 sm:py-14"><div class="mx-auto max-w-3xl"><a href="/blog" class="inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-fg"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon lucide lucide-arrow-left h-4 w-4"><!--[--><!----><path d="m12 19-7-7 7-7"><!----></path><!----><!----><path d="M19 12H5"><!----></path><!----><!--]--><!----><!----></svg><!----> All posts</a> <header class="mt-6 border-b border-line pb-8"><div class="flex flex-wrap gap-1.5"><!--[--><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">GitHub Actions</span><span class="tag">Spring Boot</span><span class="tag">microservices</span><span class="tag">DevOps</span><!--]--></div> <h1 class="mt-5 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">My Docker Deployment Strategy</h1> <p class="mt-5 text-lg leading-relaxed text-muted">How I deploy a microservices stack on one Ubuntu VPS: Docker Compose locally and in production, GitHub Actions builds, and Kubernetes manifests kept ready for when one server is not enough.</p> <div class="mt-6 flex flex-wrap items-center justify-between gap-4"><p class="font-mono text-xs text-subtle"><time datetime="2025-12-10">December 10, 2025</time> · 15 min read · Rifky Adni Putra</p> <button type="button" class="btn btn-secondary !min-h-10 text-sm"><!--[!--><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon lucide lucide-share-2 h-4 w-4"><!--[--><!----><circle cx="18" cy="5" r="3"><!----></circle><!----><!----><circle cx="6" cy="12" r="3"><!----></circle><!----><!----><circle cx="18" cy="19" r="3"><!----></circle><!----><!----><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"><!----></line><!----><!----><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"><!----></line><!----><!--]--><!----><!----></svg><!----> Share<!--]--></button></div></header> <div class="prose prose-invert mt-10 max-w-none prose-headings:scroll-mt-20 prose-headings:font-bold prose-headings:tracking-tight prose-p:text-[#d4d4d8] prose-li:text-[#d4d4d8] prose-a:text-accent prose-a:underline-offset-2 prose-strong:text-fg prose-code:font-normal prose-code:before:content-none prose-code:after:content-none prose-pre:border prose-pre:border-line prose-pre:bg-surface prose-img:rounded-lg prose-img:bg-white prose-img:p-2 prose-table:block prose-table:overflow-x-auto prose-th:text-fg sm:prose-lg"><!----><p>Deploying microservices across different environments can be challenging. In this post, I’ll share my experience deploying a microservices architecture using Docker Compose for both local development and production VPS, with GitHub Actions for automated builds and Kubernetes configurations ready for future scaling.</p> <p>The key insight: <strong>use the same Docker images everywhere, but different orchestration configs per environment</strong>.</p> <h2>Architecture Overview</h2> <p>My deployment strategy uses:</p> <ul><li><strong>GitHub Actions</strong> for automated CI/CD and image building</li> <li><strong>GitHub Container Registry (GHCR)</strong> for storing Docker images</li> <li><strong>Docker Compose</strong> for local development and VPS production</li> <li><strong>Kubernetes manifests</strong> prepared for future horizontal scaling</li></ul> <p>The application consists of multiple services:</p> <ul><li>Spring Boot authentication service (Java)</li> <li>REST API service (Go)</li> <li>WebSocket session service (Go)</li> <li>PostgreSQL database</li> <li>Redis cache</li> <li>Traefik reverse proxy</li></ul> <h2>Part 1: Automated Image Building with GitHub Actions</h2> <h3>Setting Up the Build Pipeline</h3> <p>First, I created a GitHub Actions workflow that builds Docker images whenever I push code. The workflow is triggered only when the commit message contains <code>--build</code> to avoid unnecessary builds.</p> <p><strong>Key workflow file: <code>.github/workflows/build.yml</code></strong></p> <pre class="language-yaml"><!----><code class="language-yaml"><span class="token key atrule">name</span><span class="token punctuation">:</span> Build and Test
+
+<span class="token key atrule">on</span><span class="token punctuation">:</span>
+  <span class="token key atrule">push</span><span class="token punctuation">:</span>
+    <span class="token key atrule">branches</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>main<span class="token punctuation">]</span>
+  <span class="token key atrule">workflow_dispatch</span><span class="token punctuation">:</span>
+
+<span class="token key atrule">env</span><span class="token punctuation">:</span>
+  <span class="token key atrule">REGISTRY</span><span class="token punctuation">:</span> ghcr.io
+  <span class="token key atrule">IMAGE_NAME</span><span class="token punctuation">:</span> $<span class="token punctuation">&#123;</span><span class="token punctuation">&#123;</span> github.repository <span class="token punctuation">&#125;</span><span class="token punctuation">&#125;</span>
+
+<span class="token key atrule">jobs</span><span class="token punctuation">:</span>
+  <span class="token key atrule">build-auth-service</span><span class="token punctuation">:</span>
+    <span class="token key atrule">name</span><span class="token punctuation">:</span> Build Auth Service (Java/Spring Boot)
+    <span class="token key atrule">runs-on</span><span class="token punctuation">:</span> ubuntu<span class="token punctuation">-</span>latest
+    <span class="token key atrule">if</span><span class="token punctuation">:</span> contains(github.event.head_commit.message<span class="token punctuation">,</span> '<span class="token punctuation">-</span><span class="token punctuation">-</span>build')
+    <span class="token key atrule">permissions</span><span class="token punctuation">:</span>
+      <span class="token key atrule">contents</span><span class="token punctuation">:</span> read
+      <span class="token key atrule">packages</span><span class="token punctuation">:</span> write
+
+    <span class="token key atrule">steps</span><span class="token punctuation">:</span>
+      <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> Checkout code
+        <span class="token key atrule">uses</span><span class="token punctuation">:</span> actions/checkout@v4
+
+      <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> Set up JDK 17
+        <span class="token key atrule">uses</span><span class="token punctuation">:</span> actions/setup<span class="token punctuation">-</span>java@v4
+        <span class="token key atrule">with</span><span class="token punctuation">:</span>
+          <span class="token key atrule">java-version</span><span class="token punctuation">:</span> <span class="token string">"17"</span>
+          <span class="token key atrule">distribution</span><span class="token punctuation">:</span> <span class="token string">"temurin"</span>
+          <span class="token key atrule">cache</span><span class="token punctuation">:</span> maven
+
+      <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> Build with Maven
+        <span class="token key atrule">working-directory</span><span class="token punctuation">:</span> ./auth<span class="token punctuation">-</span>service
+        <span class="token key atrule">run</span><span class="token punctuation">:</span> mvn clean package <span class="token punctuation">-</span>DskipTests
+
+      <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> Log in to Container Registry
+        <span class="token key atrule">uses</span><span class="token punctuation">:</span> docker/login<span class="token punctuation">-</span>action@v3
+        <span class="token key atrule">with</span><span class="token punctuation">:</span>
+          <span class="token key atrule">registry</span><span class="token punctuation">:</span> $<span class="token punctuation">&#123;</span><span class="token punctuation">&#123;</span> env.REGISTRY <span class="token punctuation">&#125;</span><span class="token punctuation">&#125;</span>
+          <span class="token key atrule">username</span><span class="token punctuation">:</span> $<span class="token punctuation">&#123;</span><span class="token punctuation">&#123;</span> github.actor <span class="token punctuation">&#125;</span><span class="token punctuation">&#125;</span>
+          <span class="token key atrule">password</span><span class="token punctuation">:</span> $<span class="token punctuation">&#123;</span><span class="token punctuation">&#123;</span> secrets.GITHUB_TOKEN <span class="token punctuation">&#125;</span><span class="token punctuation">&#125;</span>
+
+      <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> Build and push Docker image
+        <span class="token key atrule">uses</span><span class="token punctuation">:</span> docker/build<span class="token punctuation">-</span>push<span class="token punctuation">-</span>action@v5
+        <span class="token key atrule">with</span><span class="token punctuation">:</span>
+          <span class="token key atrule">context</span><span class="token punctuation">:</span> ./auth<span class="token punctuation">-</span>service
+          <span class="token key atrule">push</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+          <span class="token key atrule">tags</span><span class="token punctuation">:</span> $<span class="token punctuation">&#123;</span><span class="token punctuation">&#123;</span> env.REGISTRY <span class="token punctuation">&#125;</span><span class="token punctuation">&#125;</span>/$<span class="token punctuation">&#123;</span><span class="token punctuation">&#123;</span> env.IMAGE_NAME <span class="token punctuation">&#125;</span><span class="token punctuation">&#125;</span>/auth<span class="token punctuation">-</span>service<span class="token punctuation">:</span>latest</code><!----></pre> <p>The workflow automatically:</p> <ol><li>Compiles the application</li> <li>Runs tests</li> <li>Builds Docker images</li> <li>Pushes images to GitHub Container Registry</li></ol> <p><strong>Pro tip</strong>: Use <code>${{ secrets.GITHUB_TOKEN }}</code> which is automatically available in GitHub Actions - no manual secret creation needed for pushing to GHCR!</p> <h3>Release Pipeline for Versioned Deployments</h3> <p>For production releases, I use a separate workflow triggered by Git tags:</p> <pre class="language-yaml"><!----><code class="language-yaml"><span class="token key atrule">name</span><span class="token punctuation">:</span> Release
+
+<span class="token key atrule">on</span><span class="token punctuation">:</span>
+  <span class="token key atrule">push</span><span class="token punctuation">:</span>
+    <span class="token key atrule">tags</span><span class="token punctuation">:</span>
+      <span class="token punctuation">-</span> <span class="token string">"v*.*.*"</span>
+
+<span class="token key atrule">jobs</span><span class="token punctuation">:</span>
+  <span class="token key atrule">build-and-release</span><span class="token punctuation">:</span>
+    <span class="token key atrule">steps</span><span class="token punctuation">:</span>
+      <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> Extract version
+        <span class="token key atrule">id</span><span class="token punctuation">:</span> version
+        <span class="token key atrule">run</span><span class="token punctuation">:</span> echo "VERSION=$<span class="token punctuation">&#123;</span>GITHUB_REF<span class="token comment">#refs/tags/&#125;" >> $GITHUB_OUTPUT</span>
+
+      <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> Build and push versioned images
+        <span class="token key atrule">uses</span><span class="token punctuation">:</span> docker/build<span class="token punctuation">-</span>push<span class="token punctuation">-</span>action@v5
+        <span class="token key atrule">with</span><span class="token punctuation">:</span>
+          <span class="token key atrule">push</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+          <span class="token key atrule">tags</span><span class="token punctuation">:</span> <span class="token punctuation">|</span><span class="token scalar string">
+            $&#123;&#123; env.REGISTRY &#125;&#125;/$&#123;&#123; env.IMAGE_NAME &#125;&#125;/auth-service:$&#123;&#123; steps.version.outputs.VERSION &#125;&#125;
+            $&#123;&#123; env.REGISTRY &#125;&#125;/$&#123;&#123; env.IMAGE_NAME &#125;&#125;/auth-service:latest</span></code><!----></pre> <p>This creates both versioned tags (e.g., <code>v1.0.0</code>) and <code>latest</code> tags.</p> <p><strong>To trigger a release:</strong></p> <pre class="language-bash"><!----><code class="language-bash"><span class="token function">git</span> tag <span class="token parameter variable">-a</span> v1.0.0 <span class="token parameter variable">-m</span> <span class="token string">"Release version 1.0.0"</span>
+<span class="token function">git</span> push origin v1.0.0</code><!----></pre> <h2>Part 2: Local Development with Docker Compose</h2> <h3>Development Configuration</h3> <p>For local development, I use <code>docker/docker-compose.yml</code> which <strong>builds images locally</strong> from source:</p> <pre class="language-yaml"><!----><code class="language-yaml"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">"3.9"</span>
+
+<span class="token key atrule">services</span><span class="token punctuation">:</span>
+  <span class="token key atrule">auth-service</span><span class="token punctuation">:</span>
+    <span class="token key atrule">build</span><span class="token punctuation">:</span>
+      <span class="token key atrule">context</span><span class="token punctuation">:</span> ../auth<span class="token punctuation">-</span>service
+      <span class="token key atrule">dockerfile</span><span class="token punctuation">:</span> Dockerfile
+    <span class="token key atrule">container_name</span><span class="token punctuation">:</span> soundboard<span class="token punctuation">-</span>auth<span class="token punctuation">-</span>service
+    <span class="token key atrule">environment</span><span class="token punctuation">:</span>
+      <span class="token key atrule">DB_HOST</span><span class="token punctuation">:</span> postgres
+      <span class="token key atrule">JWT_SECRET</span><span class="token punctuation">:</span> $<span class="token punctuation">&#123;</span>JWT_SECRET<span class="token punctuation">:</span><span class="token punctuation">-</span>your<span class="token punctuation">-</span>secret<span class="token punctuation">-</span>key<span class="token punctuation">-</span>change<span class="token punctuation">-</span>in<span class="token punctuation">-</span>production<span class="token punctuation">&#125;</span>
+    <span class="token key atrule">labels</span><span class="token punctuation">:</span>
+      <span class="token punctuation">-</span> <span class="token string">"traefik.enable=true"</span>
+      <span class="token punctuation">-</span> <span class="token string">"traefik.http.routers.auth-service.rule=PathPrefix(&#96;/auth&#96;)"</span>
+    <span class="token key atrule">depends_on</span><span class="token punctuation">:</span>
+      <span class="token key atrule">postgres</span><span class="token punctuation">:</span>
+        <span class="token key atrule">condition</span><span class="token punctuation">:</span> service_healthy
+    <span class="token key atrule">networks</span><span class="token punctuation">:</span>
+      <span class="token punctuation">-</span> soundboard<span class="token punctuation">-</span>network</code><!----></pre> <p><strong>Key differences in dev config:</strong></p> <ul><li>Uses <code>build:</code> directive to compile from source</li> <li>Default environment variables for quick setup</li> <li>Debug-level logging</li> <li>No restart policies (fails fast for debugging)</li></ul> <h3>Running Locally</h3> <pre class="language-bash"><!----><code class="language-bash"><span class="token builtin class-name">cd</span> <span class="token function">docker</span>
+<span class="token function">docker-compose</span> up <span class="token parameter variable">-d</span>
+
+<span class="token comment"># View logs</span>
+<span class="token function">docker-compose</span> logs <span class="token parameter variable">-f</span>
+
+<span class="token comment"># Test the services</span>
+<span class="token function">curl</span> http://localhost/auth/health</code><!----></pre> <p>The development setup uses Traefik for routing, matching the production setup exactly.</p> <h2>Part 3: Production Deployment on Ubuntu VPS</h2> <h3>Creating a GitHub Personal Access Token</h3> <p>To pull private images from GHCR on your VPS, you need a Personal Access Token:</p> <ol><li>Go to GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic)</li> <li>Click “Generate new token (classic)”</li> <li>Select scopes: <ul><li><code>read:packages</code> - Download packages from GitHub Package Registry</li> <li><code>write:packages</code> - Upload packages to GitHub Package Registry (if needed)</li></ul></li> <li>Generate token and <strong>save it securely</strong></li></ol> <h3>Production Configuration</h3> <p>The production config (<code>docker/docker-compose.prod.yml</code>) uses <strong>pre-built images</strong> from GHCR:</p> <pre class="language-yaml"><!----><code class="language-yaml"><span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token string">"3.9"</span>
+
+<span class="token key atrule">services</span><span class="token punctuation">:</span>
+  <span class="token key atrule">auth-service</span><span class="token punctuation">:</span>
+    <span class="token key atrule">image</span><span class="token punctuation">:</span> ghcr.io/rifkyputra/soundboard<span class="token punctuation">-</span>api/auth<span class="token punctuation">-</span>service<span class="token punctuation">:</span>$<span class="token punctuation">&#123;</span>IMAGE_TAG<span class="token punctuation">:</span><span class="token punctuation">-</span>latest<span class="token punctuation">&#125;</span>
+    <span class="token key atrule">container_name</span><span class="token punctuation">:</span> soundboard<span class="token punctuation">-</span>auth<span class="token punctuation">-</span>service
+    <span class="token key atrule">environment</span><span class="token punctuation">:</span>
+      <span class="token key atrule">DB_HOST</span><span class="token punctuation">:</span> postgres
+      <span class="token key atrule">JWT_SECRET</span><span class="token punctuation">:</span> $<span class="token punctuation">&#123;</span>JWT_SECRET<span class="token punctuation">&#125;</span>  <span class="token comment"># No default - must be set!</span>
+    <span class="token key atrule">restart</span><span class="token punctuation">:</span> unless<span class="token punctuation">-</span>stopped
+    <span class="token key atrule">labels</span><span class="token punctuation">:</span>
+      <span class="token punctuation">-</span> <span class="token string">"traefik.enable=true"</span>
+      <span class="token punctuation">-</span> <span class="token string">"traefik.http.routers.auth-service.rule=PathPrefix(&#96;/auth&#96;)"</span></code><!----></pre> <p><strong>Key differences in production:</strong></p> <ul><li>Uses <code>image:</code> instead of <code>build:</code></li> <li><code>restart: unless-stopped</code> for automatic recovery</li> <li>INFO-level logging (not DEBUG)</li> <li>No default secrets (fails if not configured)</li> <li>Version pinning via <code>IMAGE_TAG</code> environment variable</li></ul> <h3>VPS Deployment Steps</h3> <p><strong>1. Prepare the VPS (Ubuntu 22.04)</strong></p> <pre class="language-bash"><!----><code class="language-bash"><span class="token comment"># Update system</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> update <span class="token operator">&amp;&amp;</span> <span class="token function">sudo</span> <span class="token function">apt</span> upgrade <span class="token parameter variable">-y</span>
+
+<span class="token comment"># Install Docker</span>
+<span class="token function">curl</span> <span class="token parameter variable">-fsSL</span> https://get.docker.com <span class="token parameter variable">-o</span> get-docker.sh
+<span class="token function">sudo</span> <span class="token function">sh</span> get-docker.sh
+
+<span class="token comment"># Install Docker Compose</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> docker-compose-plugin
+
+<span class="token comment"># Add user to docker group</span>
+<span class="token function">sudo</span> <span class="token function">usermod</span> <span class="token parameter variable">-aG</span> <span class="token function">docker</span> <span class="token environment constant">$USER</span>
+newgrp <span class="token function">docker</span></code><!----></pre> <p><strong>2. Login to GitHub Container Registry</strong></p> <pre class="language-bash"><!----><code class="language-bash"><span class="token comment"># Use your GitHub username and the token you created</span>
+<span class="token builtin class-name">echo</span> YOUR_GITHUB_TOKEN <span class="token operator">|</span> <span class="token function">docker</span> login ghcr.io <span class="token parameter variable">-u</span> YOUR_GITHUB_USERNAME --password-stdin</code><!----></pre> <p>You should see: <code>Login Succeeded</code></p> <p><strong>3. Clone and Configure</strong></p> <pre class="language-bash"><!----><code class="language-bash"><span class="token comment"># Clone your repository</span>
+<span class="token function">git</span> clone https://github.com/rifkyputra/soundboard-api.git
+<span class="token builtin class-name">cd</span> soundboard-api/docker
+
+<span class="token comment"># Create production environment file</span>
+<span class="token function">cat</span> <span class="token operator">></span> .env.prod <span class="token operator">&lt;&lt;</span> <span class="token string">EOF
+# Database Configuration
+DB_USER=postgres
+DB_PASSWORD=<span class="token variable"><span class="token variable">$(</span>openssl rand <span class="token parameter variable">-base64</span> <span class="token number">32</span><span class="token variable">)</span></span>
+DB_NAME=soundboard_db
+
+# JWT Secret - MUST be strong in production
+JWT_SECRET=<span class="token variable"><span class="token variable">$(</span>openssl rand <span class="token parameter variable">-base64</span> <span class="token number">64</span><span class="token variable">)</span></span>
+
+# Image Version
+IMAGE_TAG=latest  # or use specific version like v1.0.0
+EOF</span>
+
+<span class="token comment"># Secure the env file</span>
+<span class="token function">chmod</span> <span class="token number">600</span> .env.prod</code><!----></pre> <p><strong>4. Pull Images and Start Services</strong></p> <pre class="language-bash"><!----><code class="language-bash"><span class="token comment"># Pull latest images from GHCR</span>
+<span class="token function">docker</span> compose <span class="token parameter variable">-f</span> docker-compose.prod.yml --env-file .env.prod pull
+
+<span class="token comment"># Start all services</span>
+<span class="token function">docker</span> compose <span class="token parameter variable">-f</span> docker-compose.prod.yml --env-file .env.prod up <span class="token parameter variable">-d</span>
+
+<span class="token comment"># Check status</span>
+<span class="token function">docker</span> compose <span class="token parameter variable">-f</span> docker-compose.prod.yml <span class="token function">ps</span>
+
+<span class="token comment"># View logs</span>
+<span class="token function">docker</span> compose <span class="token parameter variable">-f</span> docker-compose.prod.yml logs <span class="token parameter variable">-f</span></code><!----></pre> <p><strong>5. Verify Deployment</strong></p> <pre class="language-bash"><!----><code class="language-bash"><span class="token comment"># Check health endpoints</span>
+<span class="token function">curl</span> http://localhost/auth/health
+<span class="token function">curl</span> http://localhost/api/health
+
+<span class="token comment"># View Traefik dashboard</span>
+<span class="token function">curl</span> http://localhost:8080/api/http/routers</code><!----></pre> <h3>Updating Production</h3> <p>When you release a new version:</p> <pre class="language-bash"><!----><code class="language-bash"><span class="token comment"># Update IMAGE_TAG in .env.prod</span>
+<span class="token function">vim</span> .env.prod  <span class="token comment"># Change IMAGE_TAG=v1.0.1</span>
+
+<span class="token comment"># Pull new images</span>
+<span class="token function">docker</span> compose <span class="token parameter variable">-f</span> docker-compose.prod.yml --env-file .env.prod pull
+
+<span class="token comment"># Recreate containers with zero downtime</span>
+<span class="token function">docker</span> compose <span class="token parameter variable">-f</span> docker-compose.prod.yml --env-file .env.prod up <span class="token parameter variable">-d</span>
+
+<span class="token comment"># Verify</span>
+<span class="token function">docker</span> compose <span class="token parameter variable">-f</span> docker-compose.prod.yml <span class="token function">ps</span></code><!----></pre> <h3>Rollback Strategy</h3> <p>If something goes wrong:</p> <pre class="language-bash"><!----><code class="language-bash"><span class="token comment"># Set previous version</span>
+<span class="token builtin class-name">echo</span> <span class="token string">"IMAGE_TAG=v1.0.0"</span> <span class="token operator">>></span> .env.prod
+
+<span class="token comment"># Pull and restart</span>
+<span class="token function">docker</span> compose <span class="token parameter variable">-f</span> docker-compose.prod.yml --env-file .env.prod pull
+<span class="token function">docker</span> compose <span class="token parameter variable">-f</span> docker-compose.prod.yml --env-file .env.prod up <span class="token parameter variable">-d</span></code><!----></pre> <h2>Part 4: Kubernetes for Future Scaling</h2> <p>While Docker Compose works great for single-server deployments, I’ve prepared Kubernetes manifests for when horizontal scaling is needed.</p> <h3>Namespace and ConfigMap</h3> <p><strong><code>k8s/namespace.yaml</code></strong></p> <pre class="language-yaml"><!----><code class="language-yaml"><span class="token key atrule">apiVersion</span><span class="token punctuation">:</span> v1
+<span class="token key atrule">kind</span><span class="token punctuation">:</span> Namespace
+<span class="token key atrule">metadata</span><span class="token punctuation">:</span>
+  <span class="token key atrule">name</span><span class="token punctuation">:</span> soundboard</code><!----></pre> <p><strong><code>k8s/configmap.yaml</code></strong></p> <pre class="language-yaml"><!----><code class="language-yaml"><span class="token key atrule">apiVersion</span><span class="token punctuation">:</span> v1
+<span class="token key atrule">kind</span><span class="token punctuation">:</span> ConfigMap
+<span class="token key atrule">metadata</span><span class="token punctuation">:</span>
+  <span class="token key atrule">name</span><span class="token punctuation">:</span> app<span class="token punctuation">-</span>config
+  <span class="token key atrule">namespace</span><span class="token punctuation">:</span> soundboard
+<span class="token key atrule">data</span><span class="token punctuation">:</span>
+  <span class="token key atrule">DB_HOST</span><span class="token punctuation">:</span> postgres<span class="token punctuation">-</span>service
+  <span class="token key atrule">DB_PORT</span><span class="token punctuation">:</span> <span class="token string">"5432"</span>
+  <span class="token key atrule">DB_NAME</span><span class="token punctuation">:</span> soundboard_db
+  <span class="token key atrule">REDIS_HOST</span><span class="token punctuation">:</span> redis<span class="token punctuation">-</span>service
+  <span class="token key atrule">REDIS_PORT</span><span class="token punctuation">:</span> <span class="token string">"6379"</span></code><!----></pre> <h3>Deployment Configuration</h3> <p><strong><code>k8s/auth-service-deployment.yaml</code></strong></p> <pre class="language-yaml"><!----><code class="language-yaml"><span class="token key atrule">apiVersion</span><span class="token punctuation">:</span> apps/v1
+<span class="token key atrule">kind</span><span class="token punctuation">:</span> Deployment
+<span class="token key atrule">metadata</span><span class="token punctuation">:</span>
+  <span class="token key atrule">name</span><span class="token punctuation">:</span> auth<span class="token punctuation">-</span>service
+  <span class="token key atrule">namespace</span><span class="token punctuation">:</span> soundboard
+<span class="token key atrule">spec</span><span class="token punctuation">:</span>
+  <span class="token key atrule">replicas</span><span class="token punctuation">:</span> <span class="token number">2</span>  <span class="token comment"># High availability</span>
+  <span class="token key atrule">selector</span><span class="token punctuation">:</span>
+    <span class="token key atrule">matchLabels</span><span class="token punctuation">:</span>
+      <span class="token key atrule">app</span><span class="token punctuation">:</span> auth<span class="token punctuation">-</span>service
+  <span class="token key atrule">template</span><span class="token punctuation">:</span>
+    <span class="token key atrule">spec</span><span class="token punctuation">:</span>
+      <span class="token key atrule">containers</span><span class="token punctuation">:</span>
+      <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> auth<span class="token punctuation">-</span>service
+        <span class="token key atrule">image</span><span class="token punctuation">:</span> ghcr.io/rifkyputra/soundboard<span class="token punctuation">-</span>api/auth<span class="token punctuation">-</span>service<span class="token punctuation">:</span>latest
+        <span class="token key atrule">ports</span><span class="token punctuation">:</span>
+        <span class="token punctuation">-</span> <span class="token key atrule">containerPort</span><span class="token punctuation">:</span> <span class="token number">8080</span>
+        <span class="token key atrule">envFrom</span><span class="token punctuation">:</span>
+        <span class="token punctuation">-</span> <span class="token key atrule">configMapRef</span><span class="token punctuation">:</span>
+            <span class="token key atrule">name</span><span class="token punctuation">:</span> app<span class="token punctuation">-</span>config
+        <span class="token punctuation">-</span> <span class="token key atrule">secretRef</span><span class="token punctuation">:</span>
+            <span class="token key atrule">name</span><span class="token punctuation">:</span> db<span class="token punctuation">-</span>credentials
+        <span class="token key atrule">livenessProbe</span><span class="token punctuation">:</span>
+          <span class="token key atrule">httpGet</span><span class="token punctuation">:</span>
+            <span class="token key atrule">path</span><span class="token punctuation">:</span> /auth/actuator/health
+            <span class="token key atrule">port</span><span class="token punctuation">:</span> <span class="token number">8080</span>
+          <span class="token key atrule">initialDelaySeconds</span><span class="token punctuation">:</span> <span class="token number">30</span>
+        <span class="token key atrule">resources</span><span class="token punctuation">:</span>
+          <span class="token key atrule">requests</span><span class="token punctuation">:</span>
+            <span class="token key atrule">memory</span><span class="token punctuation">:</span> <span class="token string">"256Mi"</span>
+            <span class="token key atrule">cpu</span><span class="token punctuation">:</span> <span class="token string">"250m"</span>
+          <span class="token key atrule">limits</span><span class="token punctuation">:</span>
+            <span class="token key atrule">memory</span><span class="token punctuation">:</span> <span class="token string">"512Mi"</span>
+            <span class="token key atrule">cpu</span><span class="token punctuation">:</span> <span class="token string">"500m"</span>
+<span class="token punctuation">---</span>
+<span class="token key atrule">apiVersion</span><span class="token punctuation">:</span> v1
+<span class="token key atrule">kind</span><span class="token punctuation">:</span> Service
+<span class="token key atrule">metadata</span><span class="token punctuation">:</span>
+  <span class="token key atrule">name</span><span class="token punctuation">:</span> auth<span class="token punctuation">-</span>service
+  <span class="token key atrule">namespace</span><span class="token punctuation">:</span> soundboard
+<span class="token key atrule">spec</span><span class="token punctuation">:</span>
+  <span class="token key atrule">selector</span><span class="token punctuation">:</span>
+    <span class="token key atrule">app</span><span class="token punctuation">:</span> auth<span class="token punctuation">-</span>service
+  <span class="token key atrule">ports</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> <span class="token key atrule">port</span><span class="token punctuation">:</span> <span class="token number">8080</span>
+    <span class="token key atrule">targetPort</span><span class="token punctuation">:</span> <span class="token number">8080</span></code><!----></pre> <h3>Traefik Ingress Routes</h3> <p><strong><code>k8s/traefik-ingressroute.yaml</code></strong></p> <pre class="language-yaml"><!----><code class="language-yaml"><span class="token key atrule">apiVersion</span><span class="token punctuation">:</span> traefik.io/v1alpha1
+<span class="token key atrule">kind</span><span class="token punctuation">:</span> IngressRoute
+<span class="token key atrule">metadata</span><span class="token punctuation">:</span>
+  <span class="token key atrule">name</span><span class="token punctuation">:</span> soundboard<span class="token punctuation">-</span>auth<span class="token punctuation">-</span>route
+  <span class="token key atrule">namespace</span><span class="token punctuation">:</span> soundboard
+<span class="token key atrule">spec</span><span class="token punctuation">:</span>
+  <span class="token key atrule">entryPoints</span><span class="token punctuation">:</span>
+    <span class="token punctuation">-</span> web
+  <span class="token key atrule">routes</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> <span class="token key atrule">match</span><span class="token punctuation">:</span> PathPrefix(&#96;/auth&#96;)
+    <span class="token key atrule">kind</span><span class="token punctuation">:</span> Rule
+    <span class="token key atrule">services</span><span class="token punctuation">:</span>
+    <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> auth<span class="token punctuation">-</span>service
+      <span class="token key atrule">port</span><span class="token punctuation">:</span> <span class="token number">8080</span></code><!----></pre> <h3>Deploying to Kubernetes</h3> <pre class="language-bash"><!----><code class="language-bash"><span class="token comment"># Create namespace</span>
+kubectl apply <span class="token parameter variable">-f</span> k8s/namespace.yaml
+
+<span class="token comment"># Create secrets (base64 encoded)</span>
+kubectl create secret generic db-credentials <span class="token punctuation"></span>
+  --from-literal<span class="token operator">=</span>DB_USER<span class="token operator">=</span>postgres <span class="token punctuation"></span>
+  --from-literal<span class="token operator">=</span>DB_PASSWORD<span class="token operator">=</span>your-password <span class="token punctuation"></span>
+  <span class="token parameter variable">-n</span> soundboard
+
+kubectl create secret generic jwt-secret <span class="token punctuation"></span>
+  --from-literal<span class="token operator">=</span>JWT_SECRET<span class="token operator">=</span>your-jwt-secret <span class="token punctuation"></span>
+  <span class="token parameter variable">-n</span> soundboard
+
+<span class="token comment"># Apply configurations</span>
+kubectl apply <span class="token parameter variable">-f</span> k8s/configmap.yaml
+kubectl apply <span class="token parameter variable">-f</span> k8s/postgres-deployment.yaml
+kubectl apply <span class="token parameter variable">-f</span> k8s/redis-deployment.yaml
+
+<span class="token comment"># Deploy services</span>
+kubectl apply <span class="token parameter variable">-f</span> k8s/auth-service-deployment.yaml
+kubectl apply <span class="token parameter variable">-f</span> k8s/soundboard-api-deployment.yaml
+kubectl apply <span class="token parameter variable">-f</span> k8s/session-service-deployment.yaml
+
+<span class="token comment"># Setup ingress</span>
+kubectl apply <span class="token parameter variable">-f</span> k8s/traefik-ingressroute.yaml
+
+<span class="token comment"># Check status</span>
+kubectl get pods <span class="token parameter variable">-n</span> soundboard
+kubectl get services <span class="token parameter variable">-n</span> soundboard
+kubectl get ingressroute <span class="token parameter variable">-n</span> soundboard</code><!----></pre> <h3>Horizontal Pod Autoscaling</h3> <p>For automatic scaling based on load:</p> <pre class="language-yaml"><!----><code class="language-yaml"><span class="token key atrule">apiVersion</span><span class="token punctuation">:</span> autoscaling/v2
+<span class="token key atrule">kind</span><span class="token punctuation">:</span> HorizontalPodAutoscaler
+<span class="token key atrule">metadata</span><span class="token punctuation">:</span>
+  <span class="token key atrule">name</span><span class="token punctuation">:</span> auth<span class="token punctuation">-</span>service<span class="token punctuation">-</span>hpa
+  <span class="token key atrule">namespace</span><span class="token punctuation">:</span> soundboard
+<span class="token key atrule">spec</span><span class="token punctuation">:</span>
+  <span class="token key atrule">scaleTargetRef</span><span class="token punctuation">:</span>
+    <span class="token key atrule">apiVersion</span><span class="token punctuation">:</span> apps/v1
+    <span class="token key atrule">kind</span><span class="token punctuation">:</span> Deployment
+    <span class="token key atrule">name</span><span class="token punctuation">:</span> auth<span class="token punctuation">-</span>service
+  <span class="token key atrule">minReplicas</span><span class="token punctuation">:</span> <span class="token number">2</span>
+  <span class="token key atrule">maxReplicas</span><span class="token punctuation">:</span> <span class="token number">10</span>
+  <span class="token key atrule">metrics</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> <span class="token key atrule">type</span><span class="token punctuation">:</span> Resource
+    <span class="token key atrule">resource</span><span class="token punctuation">:</span>
+      <span class="token key atrule">name</span><span class="token punctuation">:</span> cpu
+      <span class="token key atrule">target</span><span class="token punctuation">:</span>
+        <span class="token key atrule">type</span><span class="token punctuation">:</span> Utilization
+        <span class="token key atrule">averageUtilization</span><span class="token punctuation">:</span> <span class="token number">70</span></code><!----></pre> <h2>Best Practices and Lessons Learned</h2> <h3>1. Environment Variable Management</h3> <p><strong>DO:</strong></p> <ul><li>Use <code>.env</code> files for local development</li> <li>Use secrets management in production (K8s secrets, Vault, etc.)</li> <li>Never commit secrets to Git</li> <li>Generate strong random secrets: <code>openssl rand -base64 64</code></li></ul> <p><strong>DON’T:</strong></p> <ul><li>Hardcode secrets in Docker Compose files</li> <li>Use default passwords in production</li> <li>Share the same secrets across environments</li></ul> <h3>2. Image Tagging Strategy</h3> <pre class="language-bash"><!----><code class="language-bash"><span class="token comment"># Development: Use latest</span>
+<span class="token assign-left variable">IMAGE_TAG</span><span class="token operator">=</span>latest
+
+<span class="token comment"># Staging: Use commit SHA</span>
+<span class="token assign-left variable">IMAGE_TAG</span><span class="token operator">=</span>sha-abc123
+
+<span class="token comment"># Production: Use semantic versioning</span>
+<span class="token assign-left variable">IMAGE_TAG</span><span class="token operator">=</span>v1.0.0</code><!----></pre> <h3>3. Health Checks</h3> <p>Always implement health checks in:</p> <ul><li>Docker Compose: <code>healthcheck:</code></li> <li>Kubernetes: <code>livenessProbe:</code> and <code>readinessProbe:</code></li> <li>Application: dedicated <code>/health</code> endpoint</li></ul> <h3>4. Resource Limits</h3> <p>Set appropriate limits to prevent resource exhaustion:</p> <pre class="language-yaml"><!----><code class="language-yaml"><span class="token key atrule">resources</span><span class="token punctuation">:</span>
+  <span class="token key atrule">requests</span><span class="token punctuation">:</span>  <span class="token comment"># Guaranteed resources</span>
+    <span class="token key atrule">memory</span><span class="token punctuation">:</span> <span class="token string">"256Mi"</span>
+    <span class="token key atrule">cpu</span><span class="token punctuation">:</span> <span class="token string">"250m"</span>
+  <span class="token key atrule">limits</span><span class="token punctuation">:</span>    <span class="token comment"># Maximum allowed</span>
+    <span class="token key atrule">memory</span><span class="token punctuation">:</span> <span class="token string">"512Mi"</span>
+    <span class="token key atrule">cpu</span><span class="token punctuation">:</span> <span class="token string">"500m"</span></code><!----></pre> <h3>5. Logging Strategy</h3> <ul><li><strong>Development</strong>: DEBUG level, stdout</li> <li><strong>Production</strong>: INFO level, structured JSON logs</li> <li>Use log aggregation (ELK, Loki) in production</li></ul> <h3>6. Database Persistence</h3> <p>Always use volumes for stateful services:</p> <pre class="language-yaml"><!----><code class="language-yaml"><span class="token key atrule">volumes</span><span class="token punctuation">:</span>
+  <span class="token key atrule">postgres_data</span><span class="token punctuation">:</span>
+  redis_data<span class="token punctuation">:</span></code><!----></pre> <p>Backup regularly:</p> <pre class="language-bash"><!----><code class="language-bash"><span class="token function">docker</span> <span class="token builtin class-name">exec</span> postgres pg_dump <span class="token parameter variable">-U</span> postgres soundboard_db <span class="token operator">></span> backup.sql</code><!----></pre> <h2>Comparison: Docker Compose vs Kubernetes</h2> <table><thead><tr><th>Feature</th><th>Docker Compose</th><th>Kubernetes</th></tr></thead><tbody><tr><td><strong>Setup Complexity</strong></td><td>Low</td><td>High</td></tr><tr><td><strong>Learning Curve</strong></td><td>Gentle</td><td>Steep</td></tr><tr><td><strong>Single Server</strong></td><td>Excellent</td><td>Overkill</td></tr><tr><td><strong>Multi-Server</strong></td><td>Limited</td><td>Excellent</td></tr><tr><td><strong>Auto-scaling</strong></td><td>No</td><td>Yes (HPA)</td></tr><tr><td><strong>Self-healing</strong></td><td>Limited</td><td>Robust</td></tr><tr><td><strong>Rolling Updates</strong></td><td>Manual</td><td>Automatic</td></tr><tr><td><strong>Cost</strong></td><td>Low</td><td>Higher</td></tr><tr><td><strong>Best For</strong></td><td>Small apps, dev</td><td>Production at scale</td></tr></tbody></table> <p><strong>My recommendation:</strong></p> <ul><li>Start with Docker Compose for MVP and small deployments</li> <li>Prepare K8s configs early (like I did)</li> <li>Migrate to K8s when you need: <ul><li>Multiple servers</li> <li>Auto-scaling</li> <li>High availability</li> <li>Advanced deployment strategies</li></ul></li></ul> <h2>Monitoring and Maintenance</h2> <h3>Docker Compose Monitoring</h3> <pre class="language-bash"><!----><code class="language-bash"><span class="token comment"># View resource usage</span>
+<span class="token function">docker</span> stats
+
+<span class="token comment"># Check logs</span>
+<span class="token function">docker</span> compose <span class="token parameter variable">-f</span> docker-compose.prod.yml logs <span class="token parameter variable">-f</span>
+
+<span class="token comment"># Restart specific service</span>
+<span class="token function">docker</span> compose <span class="token parameter variable">-f</span> docker-compose.prod.yml restart auth-service</code><!----></pre> <h3>Kubernetes Monitoring</h3> <pre class="language-bash"><!----><code class="language-bash"><span class="token comment"># Pod status</span>
+kubectl get pods <span class="token parameter variable">-n</span> soundboard
+
+<span class="token comment"># Detailed pod info</span>
+kubectl describe pod <span class="token operator">&lt;</span>pod-name<span class="token operator">></span> <span class="token parameter variable">-n</span> soundboard
+
+<span class="token comment"># Logs</span>
+kubectl logs <span class="token parameter variable">-f</span> deployment/auth-service <span class="token parameter variable">-n</span> soundboard
+
+<span class="token comment"># Resource usage</span>
+kubectl <span class="token function">top</span> pods <span class="token parameter variable">-n</span> soundboard</code><!----></pre> <h2>Conclusion</h2> <p>This multi-environment deployment strategy provides:</p> <p>✅ <strong>Consistency</strong>: Same Docker images across all environments<br/> ✅ <strong>Flexibility</strong>: Different orchestration per environment<br/> ✅ <strong>Scalability</strong>: Kubernetes ready when needed<br/> ✅ <strong>Automation</strong>: GitHub Actions handles builds<br/> ✅ <strong>Security</strong>: Proper secrets management<br/> ✅ <strong>Reliability</strong>: Health checks and restart policies</p> <p><strong>Key takeaways:</strong></p> <ol><li>Automate image building with GitHub Actions</li> <li>Use GHCR for private image hosting (free!)</li> <li>Separate configs for dev and prod</li> <li>Prepare for scale with K8s manifests</li> <li>Never compromise on secrets and monitoring</li></ol> <p>The beauty of this approach is that it scales with your needs - start simple with Docker Compose, and when traffic demands it, you’re already prepared with Kubernetes configurations.</p> <hr/> <p><strong>Repository</strong>: <strong>private</strong> <a href="https://github.com/rifkyputra/soundboard-api" rel="nofollow">soundboard-api</a></p> <p><strong>Tech Stack</strong>: Spring Boot, Go, PostgreSQL, Redis, Traefik, Docker, Kubernetes</p> <p><strong>Deployment</strong>: Local dev + Ubuntu VPS  (K8s ready)</p><!----></div> <footer class="mt-16 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between"><a href="/blog" class="btn btn-secondary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon lucide lucide-arrow-left h-4 w-4"><!--[--><!----><path d="m12 19-7-7 7-7"><!----></path><!----><!----><path d="M19 12H5"><!----></path><!----><!--]--><!----><!----></svg><!----> All posts</a> <p class="text-sm text-muted">Questions or corrections? <a href="/contact" class="text-link">Get in touch</a>.</p></footer></div></article> <!--[!--><!--]--><!----><!----></main> <footer class="border-t border-line"><div class="container-page flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between"><div><p class="font-mono text-sm text-fg">Rifky Adni Putra</p> <p class="mt-1 text-sm text-muted">Full-Stack Software Engineer · Indonesia</p></div> <div class="flex items-center gap-1"><a href="https://github.com/rifkyputra" class="btn btn-ghost !px-3" aria-label="GitHub" rel="me noopener" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon lucide lucide-github h-5 w-5"><!--[--><!----><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"><!----></path><!----><!----><path d="M9 18c-4.51 2-5-2-7-2"><!----></path><!----><!--]--><!----><!----></svg><!----></a> <a href="https://www.linkedin.com/in/rifptra" class="btn btn-ghost !px-3" aria-label="LinkedIn" rel="me noopener" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon lucide lucide-linkedin h-5 w-5"><!--[--><!----><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"><!----></path><!----><!----><rect width="4" height="12" x="2" y="9"><!----></rect><!----><!----><circle cx="4" cy="4" r="2"><!----></circle><!----><!--]--><!----><!----></svg><!----></a> <a href="mailto:rifkyadp@gmail.com" class="btn btn-ghost !px-3" aria-label="Email"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-icon lucide lucide-mail h-5 w-5"><!--[--><!----><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"><!----></path><!----><!----><rect x="2" y="4" width="20" height="16" rx="2"><!----></rect><!----><!--]--><!----><!----></svg><!----></a></div></div> <div class="container-page pb-8"><p class="text-xs text-subtle">© 2026 Rifky Adni Putra</p></div></footer><!----></div><!--]--><!----><!----><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
 			<script>
 				{
-					__sveltekit_12wb7fb = {
+					__sveltekit_9mon2y = {
 						base: new URL("..", location).pathname.slice(0, -1)
 					};
 
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("../_app/immutable/entry/start.8PAwxTmZ.js"),
-						import("../_app/immutable/entry/app.CHTSdoRz.js")
+						import("../_app/immutable/entry/start.C85oMLG7.js"),
+						import("../_app/immutable/entry/app.DDjGOVi1.js")
 					]).then(([kit, app]) => {
-						kit.start(app, element);
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
 					});
 				}
 			</script>
