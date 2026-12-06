@@ -29,7 +29,7 @@
     <div class="reveal order-2 lg:order-1">
       <p class="eyebrow">{site.title} · AI R&amp;D at Micromeet</p>
       <h1 class="mt-4 text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-6xl">
-        I build software that holds up after the demo.
+        I build production software, end to end.
       </h1>
       <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
         I'm Rifky, a full-stack engineer in Indonesia. At Micromeet I build AI tools that help doctors and

@@ -75,12 +75,12 @@ export const projects: Project[] = [
   {
     title: "Chill6",
     description:
-      "Entertainment web platform with PWA support, Tauri desktop app targets, TanStack Router routing, and modern TypeScript/Tailwind UI.",
-    technologies: ["TypeScript", "TanStack Router", "Tailwind CSS", "Tauri", "PWA"],
+      "Indonesian web hub in four rooms: premium-app top-ups ordered over WhatsApp, interactive stories, mini games, and anonymous place reviews. Reviews run on a Cloudflare Worker with D1: device pseudonyms with salted hashes, Turnstile, rate limits, report-to-hide, emoji reactions and tags, and photo/video attachments compressed in the browser (WebCodecs) before upload to R2.",
+    technologies: ["TypeScript", "TanStack Router", "Tailwind CSS", "Cloudflare Workers", "D1", "R2", "PWA"],
     github: "https://github.com/rifkyputra/chill6Homepage",
     demo: "https://chill6.space/",
     status: "personal",
-    date: "2025",
+    date: "2025-2026",
   },
   {
     title: "Soundboard",

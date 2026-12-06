@@ -1,5 +1,5 @@
 #!/usr/bin/env tsx
-import { readFileSync, writeFileSync, mkdtempSync, unlinkSync } from "fs";
+import { readFileSync, writeFileSync, mkdtempSync, unlinkSync, existsSync } from "fs";
 import { join } from "path";
 import { tmpdir } from "os";
 import { execSync } from "child_process";
@@ -20,7 +20,9 @@ async function generatePDF(): Promise<void> {
     writeFileSync(tempTexFile, latexContent);
 
     // Compile using pdflatex twice to ensure bookmarks and cross-references are correct
-    const pdflatexPath = "/Library/TeX/texbin/pdflatex";
+    // PDFLATEX env > MacTeX default > pdflatex on PATH
+    const macTex = "/Library/TeX/texbin/pdflatex";
+    const pdflatexPath = process.env.PDFLATEX || (existsSync(macTex) ? macTex : "pdflatex");
     const compile = () => {
       execSync(
         `${pdflatexPath} -interaction=nonstopmode -output-directory="${tempDir}" "${tempTexFile}"`,
