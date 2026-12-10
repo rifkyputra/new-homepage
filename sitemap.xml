@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.pir.my.id/</loc></url>
-  <url><loc>https://www.pir.my.id/my-projects</loc></url>
-  <url><loc>https://www.pir.my.id/blog</loc></url>
-  <url><loc>https://www.pir.my.id/contact</loc></url>
-  <url><loc>https://www.pir.my.id/blog/kuadrat</loc><lastmod>2026-08-12</lastmod></url>
-  <url><loc>https://www.pir.my.id/blog/postlab</loc><lastmod>2026-03-05</lastmod></url>
-  <url><loc>https://www.pir.my.id/blog/dockyy-intro</loc><lastmod>2025-12-23</lastmod></url>
-  <url><loc>https://www.pir.my.id/blog/deployment</loc><lastmod>2025-12-10</lastmod></url>
-  <url><loc>https://www.pir.my.id/blog/react-future-nextjs-shadow</loc><lastmod>2025-10-16</lastmod></url>
-  <url><loc>https://www.pir.my.id/blog/remote-function-sveltekit</loc><lastmod>2025-10-16</lastmod></url>
+  <url><loc>https://rifkyadni.com/</loc></url>
+  <url><loc>https://rifkyadni.com/my-projects</loc></url>
+  <url><loc>https://rifkyadni.com/blog</loc></url>
+  <url><loc>https://rifkyadni.com/contact</loc></url>
+  <url><loc>https://rifkyadni.com/blog/kuadrat</loc><lastmod>2026-08-12</lastmod></url>
+  <url><loc>https://rifkyadni.com/blog/postlab</loc><lastmod>2026-03-05</lastmod></url>
+  <url><loc>https://rifkyadni.com/blog/dockyy-intro</loc><lastmod>2025-12-23</lastmod></url>
+  <url><loc>https://rifkyadni.com/blog/deployment</loc><lastmod>2025-12-10</lastmod></url>
+  <url><loc>https://rifkyadni.com/blog/react-future-nextjs-shadow</loc><lastmod>2025-10-16</lastmod></url>
+  <url><loc>https://rifkyadni.com/blog/remote-function-sveltekit</loc><lastmod>2025-10-16</lastmod></url>
 </urlset>
