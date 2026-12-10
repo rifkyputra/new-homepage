@@ -68,7 +68,7 @@ export const projects: Project[] = [
       "This site: prerendered SvelteKit on GitHub Pages, with a Cloudflare Worker for the contact form.",
     technologies: ["SvelteKit", "TypeScript", "Tailwind CSS", "Vite"],
     github: "https://github.com/rifkyputra/new-homepage",
-    demo: "https://pir.my.id",
+    demo: "https://rifkyadni.com",
     status: "personal",
     date: "2025",
   },

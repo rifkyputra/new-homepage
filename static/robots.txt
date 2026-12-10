@@ -2,4 +2,4 @@
 User-agent: *
 Disallow: /design-system
 
-Sitemap: https://www.pir.my.id/sitemap.xml
+Sitemap: https://rifkyadni.com/sitemap.xml

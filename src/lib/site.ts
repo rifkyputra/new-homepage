@@ -1,5 +1,5 @@
 export const site = {
-  url: "https://www.pir.my.id",
+  url: "https://rifkyadni.com",
   name: "Rifky Adni Putra",
   title: "Full-Stack Software Engineer",
   description:
