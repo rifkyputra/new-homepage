@@ -8,39 +8,38 @@
   const offers = [
     {
       id: "llm",
-      eyebrow: "AI",
-      title: "LLM feature in your app",
+      eyebrow: "LLM features",
+      title: "Add an LLM feature to your app",
       pitch:
-        "You have a product and a use case: summarise records, pull fields out of documents, answer questions over your own data. I help you ship it so it works on real inputs and you know what it costs.",
-      forWho: "Product teams and founders adding their first AI feature, or fixing one that is unreliable.",
+        "Summarising records, pulling fields out of PDFs, answering questions from your own documents. These features look finished in a demo and break on real inputs. I start by collecting real inputs and the answers you expect, then score every prompt or model change against that set before it ships.",
+      forWho: "Teams with a working product and one AI feature in mind, or one already live that gives wrong answers.",
       deliverables: [
-        "Use-case scoping: what the model should and should not do",
-        "Model and provider choice with a cost-per-request estimate",
-        "Prompt and retrieval design, or a working prototype in your stack",
-        "A small evaluation set, so quality is measured instead of guessed",
-        "Guardrails for personal data and wrong answers",
+        "A test set built from your real inputs, with a score for every prompt or model change",
+        "A model and provider pick, with the cost per request worked out",
+        "The feature built in your stack, or a design your team can build from",
+        "Handling for personal data and for questions the model should refuse",
       ],
       proof: [
-        { label: "AI tools for doctors at Micromeet", href: "/#experience" },
-        { label: "Indokorpus research agent", href: "https://indokorpus.withdevlyn.com/" },
+        { label: "LLM tools for doctors at Micromeet", href: "/#experience" },
+        { label: "Indokorpus: an agent that answers from its own corpus", href: "https://indokorpus.withdevlyn.com/" },
       ],
     },
     {
       id: "infra",
       eyebrow: "Infrastructure",
-      title: "Low-cost infra setup or audit",
+      title: "Low-cost infrastructure: setup or audit",
       pitch:
-        "Many apps run fine on one well-set-up server. I review what you run and what you pay, then set up a lean stack you can operate yourself.",
-      forWho: "Startups, agencies and solo developers whose cloud bill grows faster than their traffic.",
+        "Most small apps don't need Kubernetes, a managed database and three environments on day one. Docker alone takes about 140 MB of RAM before your first container starts, a seventh of a 1 GB VPS. I wrote kuadrat to run containers under systemd instead, and I bring the same habit to your stack: measure what you use, then pay for that.",
+      forWho: "Startups and small teams whose cloud bill grew faster than their traffic, or who still deploy by SSH-ing in by hand.",
       deliverables: [
-        "Audit of your current setup and bill, with a ranked list of savings",
-        "A single-VPS or Cloudflare setup sized to your real load",
-        "Push-to-deploy with rollback and automatic TLS",
-        "Backups you have restored at least once, plus basic monitoring",
-        "A written runbook so your team can run it without me",
+        "A review of your bill and setup, with each saving priced",
+        "A server sized to your real load, on a VPS or Cloudflare",
+        "Push-to-deploy with automatic TLS and one-command rollback",
+        "Backups we restore together before handover, and an alert when the app goes down",
+        "A runbook for whoever is on call after I leave",
       ],
       proof: [
-        { label: "kuadrat: deploy daemon on systemd", href: "/blog/kuadrat" },
+        { label: "kuadrat: deploys on systemd", href: "/blog/kuadrat" },
         { label: "My Docker deployment strategy", href: "/blog/deployment" },
         { label: "postlab: server manager TUI", href: "/blog/postlab" },
       ],
@@ -48,9 +47,9 @@
   ];
 
   const steps = [
-    { title: "Book a 30-minute call", detail: "Tell me what you want to build or fix. I'll say honestly if I'm the right fit." },
-    { title: "Get a fixed quote", detail: "A short written scope with deliverables, timeline and one price. No hourly surprises." },
-    { title: "Work and handover", detail: "I build or audit with you, then hand over code, docs and a recorded walkthrough." },
+    { title: "Book a 30-minute call", detail: "Tell me what you want to build or fix. If someone else would do it better or cheaper, I'll tell you." },
+    { title: "Get a written scope and one price", detail: "Deliverables, timeline and a fixed price, agreed before any work starts." },
+    { title: "Build, then hand over", detail: "You get the code, the docs and a recorded walkthrough of how it runs." },
   ];
 
   const jsonLd = offers.map((o) => ({
@@ -67,23 +66,24 @@
 
 <Seo
   title="Consulting: LLM features and low-cost infrastructure"
-  description="Hire Rifky Adni Putra to ship an LLM feature in your app, or to set up and audit lean, low-cost infrastructure. Book a 30-minute call."
+  description="Rifky Adni Putra helps teams add an LLM feature that holds up on real inputs, and run their app on lean, low-cost infrastructure. Book a 30-minute call."
   {jsonLd}
 />
 
 <div class="container-page py-12 sm:py-16">
   <header class="max-w-3xl">
     <p class="eyebrow">Consulting</p>
-    <h1 class="mt-3 text-4xl font-bold leading-[1.1] sm:text-5xl">Ship an AI feature that works. Run it on infrastructure you can afford.</h1>
+    <h1 class="mt-3 text-4xl font-bold leading-[1.1] sm:text-5xl">Add AI to your app. Keep the server bill small.</h1>
     <p class="mt-5 text-lg text-muted">
-      I'm a full-stack engineer who builds LLM tools for healthcare at Micromeet and runs my own projects on small,
-      cheap servers. I take on a few focused engagements at a time, remote, in English or Bahasa Indonesia.
+      I'm Rifky, a full-stack engineer. At Micromeet I build the LLM tools doctors and hospital admin teams work with,
+      and I run my own projects on single small servers. I work remotely with a few clients at a time, in English or
+      Bahasa Indonesia.
     </p>
     <div class="mt-8 flex flex-wrap gap-3">
       <a href={site.booking} class="btn btn-primary" target={isExternal(site.booking) ? "_blank" : undefined} rel="noopener">
-        <Calendar class="h-4 w-4" /> Book a call
+        <Calendar class="h-4 w-4" /> Book a 30-minute call
       </a>
-      <a href="#offers" class="btn btn-secondary">See what I offer <ArrowRight class="h-4 w-4" /></a>
+      <a href="#offers" class="btn btn-secondary">See the two offers <ArrowRight class="h-4 w-4" /></a>
     </div>
   </header>
 
@@ -129,7 +129,7 @@
 
   <section class="mt-20">
     <p class="eyebrow">How it works</p>
-    <h2 class="mt-3 text-3xl font-bold sm:text-4xl">Three steps, no long contract</h2>
+    <h2 class="mt-3 text-3xl font-bold sm:text-4xl">From first call to handover</h2>
     <ol class="mt-8 grid gap-6 md:grid-cols-3">
       {#each steps as step, i}
         <li class="card p-6">
@@ -144,7 +144,7 @@
   <section class="mt-20 card flex flex-col items-start gap-6 p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
     <div class="max-w-2xl">
       <h2 class="text-2xl font-bold sm:text-3xl">Not sure which one you need?</h2>
-      <p class="mt-3 text-muted">Book the call anyway and describe the problem. Or email me at <a class="text-link" href="mailto:{site.email}">{site.email}</a>.</p>
+      <p class="mt-3 text-muted">Describe the problem on the call and we'll work out which fits. You can also email me at <a class="text-link" href="mailto:{site.email}">{site.email}</a>.</p>
     </div>
     <div class="flex flex-wrap gap-3">
       <a href={site.booking} class="btn btn-primary" target={isExternal(site.booking) ? "_blank" : undefined} rel="noopener">
