@@ -1,4 +1,4 @@
-import"./DsnmJJEf.js";import{p as n,g as i,a as m,h as c,n as d,b as l,c as f}from"./CiakiNki.js";import{s as h,r as u}from"./Dv3uSxUC.js";import{I as $}from"./B-3Czt_x.js";function N(t,o){n(o,!0);/**
+import"./DsnmJJEf.js";import{p as n,c as i,g as m,a as c,h as d,n as h,b as l}from"./JWs-7FPz.js";import{s as f,r as g}from"./DlSztwT-.js";import{I as u}from"./CyzIjLSf.js";function I(s,r){n(r,!0);/**
  * @license @lucide/svelte v0.545.0 - ISC
  *
  * ISC License
@@ -41,4 +41,4 @@ import"./DsnmJJEf.js";import{p as n,g as i,a as m,h as c,n as d,b as l,c as f}fr
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  *
- */let r=u(o,["$$slots","$$events","$$legacy"]);const e=[["path",{d:"M18 6 6 18"}],["path",{d:"m6 6 12 12"}]];$(t,h({name:"x"},()=>r,{get iconNode(){return e},children:(a,g)=>{var s=i(),p=m(s);c(p,()=>o.children??d),l(a,s)},$$slots:{default:!0}})),f()}export{N as X};
+ */let t=g(r,["$$slots","$$events","$$legacy"]);const a=[["path",{d:"M5 12h14"}],["path",{d:"m12 5 7 7-7 7"}]];u(s,f({name:"arrow-right"},()=>t,{get iconNode(){return a},children:(e,$)=>{var o=m(),p=c(o);d(p,()=>r.children??h),l(e,o)},$$slots:{default:!0}})),i()}export{I as A};
