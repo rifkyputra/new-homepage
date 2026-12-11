@@ -2,11 +2,23 @@
   import { ArrowLeft, ArrowUp, Share2, Check } from "@lucide/svelte";
   import Seo from "$lib/components/Seo.svelte";
   import { formatDate } from "$lib/blog";
+  import { site } from "$lib/site";
   import type { PageData } from "./$types";
 
   let { data }: { data: PageData } = $props();
 
   const post = $derived(data.post);
+  const jsonLd = $derived({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.metadata.title,
+    description: post.metadata.excerpt,
+    datePublished: post.metadata.date,
+    keywords: post.metadata.tags.join(", "),
+    url: `${site.url}/blog/${post.slug}`,
+    image: site.url + site.ogImage,
+    author: { "@type": "Person", name: site.name, url: site.url },
+  });
 
   let showBackToTop = $state(false);
   let copied = $state(false);
@@ -33,7 +45,14 @@
   }
 </script>
 
-<Seo title={post.metadata.title} description={post.metadata.excerpt} type="article" />
+<Seo
+  title={post.metadata.title}
+  description={post.metadata.excerpt}
+  type="article"
+  publishedTime={post.metadata.date}
+  tags={post.metadata.tags}
+  {jsonLd}
+/>
 
 <article class="container-page py-10 sm:py-14">
   <div class="mx-auto max-w-3xl">

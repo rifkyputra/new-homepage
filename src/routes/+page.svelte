@@ -18,10 +18,30 @@
     { value: "64★", label: "on postlab, an open-source server TUI" },
   ];
 
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: site.name,
+      url: site.url + "/",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: site.name,
+      url: site.url + "/",
+      image: site.url + photo,
+      jobTitle: site.title,
+      description: site.description,
+      worksFor: { "@type": "Organization", name: experience[0].company },
+      sameAs: Object.values(site.social),
+    },
+  ];
+
   const isExternal = (href: string) => href.startsWith("http");
 </script>
 
-<Seo />
+<Seo {jsonLd} />
 
 <!-- Hero -->
 <section class="border-b border-line">
