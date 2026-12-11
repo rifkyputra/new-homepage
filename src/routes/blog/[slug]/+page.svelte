@@ -8,6 +8,8 @@
   let { data }: { data: PageData } = $props();
 
   const post = $derived(data.post);
+  // Rendered by scripts/generate-og.ts (bun run generate:og).
+  const ogImage = $derived(`/og/blog/${post.slug}.png`);
   const jsonLd = $derived({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -16,7 +18,7 @@
     datePublished: post.metadata.date,
     keywords: post.metadata.tags.join(", "),
     url: `${site.url}/blog/${post.slug}`,
-    image: site.url + site.ogImage,
+    image: site.url + ogImage,
     author: { "@type": "Person", name: site.name, url: site.url },
   });
 
@@ -49,6 +51,7 @@
   title={post.metadata.title}
   description={post.metadata.excerpt}
   type="article"
+  image={ogImage}
   publishedTime={post.metadata.date}
   tags={post.metadata.tags}
   {jsonLd}

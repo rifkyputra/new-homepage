@@ -11,6 +11,7 @@
     "dev:backend": "cd packages/backend && bun run dev:worker",
     "bootstrap": "bun install",
     "generate:pdf": "tsx scripts/generate-resume.ts",
+    "generate:og": "tsx scripts/generate-og.ts",
     "build": "vite build",
     "preview": "vite preview",
     "prepare": "svelte-kit sync || echo ''",
@@ -18,7 +19,7 @@
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "test:unit": "vitest",
     "test": "npm run test:unit -- --run",
-    "build:deploy": "bun run generate:pdf && bun run build && cp CNAME build/CNAME && gh-pages -d build -b gh-pages ",
+    "build:deploy": "bun run generate:pdf && bun run generate:og && bun run build && cp CNAME build/CNAME && gh-pages -d build -b gh-pages ",
     "deploy": "cp CNAME build/CNAME && gh-pages -d build -b gh-pages"
   },
   "devDependencies": {
