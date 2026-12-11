@@ -5,7 +5,7 @@ export const prerender = true;
 
 export async function GET() {
   const posts = await loadBlogPosts();
-  const pages = ["/", "/my-projects", "/blog", "/contact"].map((path) => ({ path, lastmod: undefined as string | undefined }));
+  const pages = ["/", "/consulting", "/my-projects", "/blog", "/contact"].map((path) => ({ path, lastmod: undefined as string | undefined }));
   const urls = [...pages, ...posts.map((p) => ({ path: `/blog/${p.slug}`, lastmod: p.metadata.date }))];
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
