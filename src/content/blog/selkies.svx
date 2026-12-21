@@ -1,0 +1,52 @@
+---
+title: "Ngoprek Selkies biar Linux Mint enak dipakai dari HP"
+excerpt: "Saya cuma mau memindahkan tombol Drag ke sebelah Keyboard. Setelah itu saya malah nggak bisa klik apa pun di Linux Mint."
+author: "Rifky Adni Putra"
+date: "2026-12-21"
+readTime: "3 min read"
+tags: ["Selkies", "Linux Mint", "remote desktop", "self-hosting", "open source"]
+featured: false
+slug: "selkies"
+---
+
+Saya baru sadar betapa kecilnya ikon di panel bawah Linux Mint waktu coba mengetuknya pakai jempol. Di layar HP saya lebarnya cuma sekitar 13 piksel. Selama pakai mouse di laptop saya nggak pernah kepikiran soal ukuran ikon itu.
+
+Linux Mint-nya sendiri jalan di komputer lain. Saya pakai [Selkies](https://github.com/selkies-project/selkies) supaya bisa mengakses desktop komputer itu lewat browser di HP. Selkies ini proyek *open source* yang mengirim tampilan desktop ke browser dalam bentuk video. Setiap kali saya mengetuk layar atau mengetik sesuatu, Selkies meneruskan input tadi ke komputer yang menjalankan Linux Mint.
+
+Karena sudah bisa buka aplikasi Linux dari HP, saya jadi kepikiran bikin tampilan Selkies di HP mirip Android. Saya bikin layar utama dengan ikon aplikasi yang cukup besar buat diketuk pakai jempol. Tombol navigasinya saya taruh di bawah seperti yang biasa saya pakai di Android. Kalau dibuka dari laptop, tampilannya tetap seperti desktop biasa.
+
+## Buka file di HP
+
+Waktu saya coba di emulator Android, sekali ketuk ikon **My Files** sudah bisa membuka Nemo. Ini aplikasi bawaan Linux Mint untuk mengelola file.
+
+Nah, di Nemo saya biasanya perlu menggulir daftar file dulu sebelum ketemu file yang saya cari. Di HP saya terbiasa mengusap layar ke atas pakai satu jari. Waktu itu fitur gulir satu jari di Selkies belum aktif.
+
+Saya juga perlu cara buat menyeret file ke folder lain. Di laptop saya tinggal menahan tombol kiri mouse sambil menggeser file. Roda mouse masih bisa saya pakai buat menggulir daftar file. Di HP keduanya sama-sama pakai usapan jari.
+
+Akhirnya saya atur supaya usapan satu jari langsung menggulir daftar file. Saya cuma perlu menyalakan mode **Drag** kalau mau menyeret file.
+
+## Kenapa saya nggak bisa klik apa pun di Linux Mint?
+
+Supaya tombol Drag gampang dijangkau juga, saya minta bantuan agen AI buat memindahkannya ke sebelah tombol **Keyboard** di bagian bawah layar.
+
+Setelah tombolnya pindah, saya masih bisa menyalakan dan mematikan mode Drag. Tapi aplikasi apa pun yang saya klik di desktop sudah nggak merespons.
+
+Tes pertama yang dilakukan agen AI tadi cuma mengecek apakah indikator Drag menyala dan mati saat tombolnya diketuk. Tombol itu bagian dari halaman web Selkies di HP. Indikatornya bisa menyala meskipun Linux Mint belum menerima klik apa pun.
+
+Lain cerita kalau saya mengetuk ikon folder di Nemo. Yang saya sentuh di layar HP itu gambar folder di video. Saya baru bisa lihat isi foldernya setelah Nemo menerima klik tadi dan Selkies mengirim tampilan terbaru ke HP.
+
+Waktu ditelusuri, ternyata Cinnamon masih menganggap saya menahan tombol kiri mouse. Cinnamon ini yang mengatur tampilan desktop dan jendela aplikasi di Linux Mint saya. Anehnya, mouse virtual yang meneruskan gerakan jari saya sudah melaporkan bahwa tombol kiri dilepas.
+
+Begitu Cinnamon berhenti mengunci input mouse, saya bisa langsung klik lagi di aplikasi yang tadi terbuka. Saya nggak perlu memulai ulang desktop atau mengembalikan tombol Drag ke posisi semula. Sampai sekarang saya belum tahu apa penyebabnya. Bisa jadi waktunya saja yang kebetulan berdekatan dengan perubahan posisi tombol tadi.
+
+Tesnya lalu diulang pakai aplikasi di Linux yang mencatat setiap klik yang masuk. Kelima ketukan di layar HP tercatat di aplikasi itu.
+
+## Keyboard HP masih harus dibuka manual
+
+Ada satu hal lagi yang pengin saya ubah. Tiap kali mau cari file di Nemo, saya harus mengetuk kolom pencarian dulu lalu menekan tombol Keyboard supaya bisa mulai mengetik.
+
+Biasanya keyboard HP langsung muncul begitu saya mengetuk kolom pencarian di browser. Masalahnya, browser di HP nggak tahu kalau bagian video yang barusan saya ketuk itu kolom pencarian di Nemo.
+
+Saya jadi penasaran apa bisa desktop Linux memberi tahu browser di HP begitu kolom pencarian di Nemo siap menerima ketikan. Kalau jenis kolomnya juga bisa dikirim, mungkin browser bisa langsung menampilkan keyboard angka buat kolom seperti kode pos.
+
+Saya belum coba cara ini. Nanti waktu mengetesnya saya mau sekalian cari file di Nemo sampai ketemu. Bisa saja keyboard sudah muncul tapi nama file yang saya ketik nggak masuk ke kolom pencarian.
