@@ -11,9 +11,19 @@ slug: "selkies"
 
 Saya baru sadar betapa kecilnya ikon di panel bawah Linux Mint waktu coba mengetuknya pakai jempol. Di layar HP saya lebarnya cuma sekitar 13 piksel. Selama pakai mouse di laptop saya nggak pernah kepikiran soal ukuran ikon itu.
 
+<figure class="mx-auto max-w-[390px]">
+  <img src="/blog/selkies/panel.webp" alt="Deretan ikon kecil di panel bawah Linux Mint dan tombol keyboard di pojok kanan." width="390" height="144" class="w-full p-0! ring-1 ring-line" />
+  <figcaption>Ini potongan layar HP saya sebelum saya ubah tampilan Selkies.</figcaption>
+</figure>
+
 Linux Mint-nya sendiri jalan di komputer lain. Saya pakai [Selkies](https://github.com/selkies-project/selkies) supaya bisa mengakses desktop komputer itu lewat browser di HP. Selkies ini proyek *open source* yang mengirim tampilan desktop ke browser dalam bentuk video. Setiap kali saya mengetuk layar atau mengetik sesuatu, Selkies meneruskan input tadi ke komputer yang menjalankan Linux Mint.
 
 Karena sudah bisa buka aplikasi Linux dari HP, saya jadi kepikiran bikin tampilan Selkies di HP mirip Android. Saya bikin layar utama dengan ikon aplikasi yang cukup besar buat diketuk pakai jempol. Tombol navigasinya saya taruh di bawah seperti yang biasa saya pakai di Android. Kalau dibuka dari laptop, tampilannya tetap seperti desktop biasa.
+
+<figure class="mx-auto max-w-xs">
+  <img src="/blog/selkies/layar-utama.webp" alt="Layar utama Selkies di HP dengan empat ikon per baris dan tombol navigasi di bawah." width="390" height="844" loading="lazy" class="w-full p-0! ring-1 ring-line" />
+  <figcaption>Saya taruh My Files di kiri atas. Kalau mau kembali ke desktop, tinggal ketuk Desktop di kanan atas.</figcaption>
+</figure>
 
 ## Buka file di HP
 
@@ -28,6 +38,11 @@ Akhirnya saya atur supaya usapan satu jari langsung menggulir daftar file. Saya 
 ## Kenapa saya nggak bisa klik apa pun di Linux Mint?
 
 Supaya tombol Drag gampang dijangkau juga, saya minta bantuan agen AI buat memindahkannya ke sebelah tombol **Keyboard** di bagian bawah layar.
+
+<figure class="mx-auto max-w-xs">
+  <img src="/blog/selkies/nemo-drag.webp" alt="Jendela Nemo di Linux Mint dengan tombol Drag menyala hijau di sebelah kiri tombol Keyboard." width="390" height="844" loading="lazy" class="w-full p-0! ring-1 ring-line" />
+  <figcaption>Begini tampilan Nemo di HP saat mode Drag aktif. Tombolnya ada di bawah panel Linux Mint.</figcaption>
+</figure>
 
 Setelah tombolnya pindah, saya masih bisa menyalakan dan mematikan mode Drag. Tapi aplikasi apa pun yang saya klik di desktop sudah nggak merespons.
 
