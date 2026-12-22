@@ -1,0 +1,42 @@
+---
+title: "Running Xfce in a Browser with Selkies"
+excerpt: "To scroll a spreadsheet on a tablet, I first had to move a mouse pointer nobody was using."
+author: "Rifky Adni Putra"
+date: "2026-12-22"
+readTime: "3 min read"
+tags: ["Xfce", "Selkies", "Remote desktop", "Linux", "Self-hosting"]
+featured: false
+slug: "xfce-selkies"
+---
+
+Imagine a spreadsheet open next to a browser window. You tap a link in the browser, then swipe up over the spreadsheet. Which window should scroll?
+
+On a tablet, I'd expect the spreadsheet to move. On my remote Linux desktop, the mouse pointer is still over the link. If I translate the swipe directly into a turn of the mouse wheel, the browser can get the scroll instead.
+
+The fix in my Selkies client was to move the pointer once, to the starting point of the swipe, before sending the first wheel event. Deciding what to do with the rest of the gesture was harder.
+
+## Two browsers, one desktop
+
+I wanted to open a familiar set of desktop apps on a device with nothing installed beyond a web browser. I used the Ubuntu Xfce edition of [LinuxServer Webtop](https://docs.linuxserver.io/images/docker-webtop/) as my base image and added Google Chrome and LibreOffice. [Selkies](https://github.com/selkies-project/selkies) streams the desktop to the device and sends input back to the server.
+
+That puts a browser at each end of the connection. Chrome on the server knows which link I clicked. The browser on my tablet sees a picture of Chrome. It has no idea where Chrome ends and LibreOffice Calc begins.
+
+Xfce gave me a lightweight desktop I could configure in the image. I put Writer and Calc on the panel and set up new LibreOffice profiles with a tabbed toolbar and familiar file formats. I wanted someone opening an `.xlsx` file to be able to find the spreadsheet application and save their work without having to learn the conventions of a Linux desktop first.
+
+## Reading a number after the sheet stops moving
+
+Spreadsheets make a useful test for a video stream. While I'm scrolling, I need enough visual continuity to follow a row. As soon as I stop, I need to read a decimal point.
+
+I configured Selkies for 30 frames per second by default, with a video quality setting of CRF 28 during motion and CRF 20 for the paint-over pass. A lower CRF asks the encoder to preserve more detail. Paint-over lets it redraw a still region at higher quality once the contents settle.
+
+I was willing to give up some detail in motion for a clearer view when I paused. Those numbers describe my configuration. To judge whether it was a good trade, I'd measure the time from lifting my finger to being able to read the cell. An average frame rate can't tell me that.
+
+## Where a swipe lands
+
+I added a small script to the Selkies web client that waits until my finger has moved far enough to distinguish a swipe from a tap. Once the pointer is in place, the script accumulates small movements and sends horizontal or vertical wheel events. If the swipe is mostly vertical, it ignores the sideways drift of my finger. Otherwise, I could lose my place in a column just by scrolling down the sheet.
+
+That choice has a cost. In Calc, pressing a mouse button and moving across cells selects a range. I still need that gesture, sometimes immediately after scrolling to the right row. I added a **Scroll / Drag** switch so I can explicitly choose when to send a drag.
+
+It's an extra decision every time I switch tasks. I can live with it when I'm looking up a figure and correcting one cell. If I were reconciling two sheets and selecting ranges all afternoon, I'd reach for a mouse.
+
+The distinction matters when I decide whether to offer a browser-based desktop for a particular job. I'd start by asking someone to find a row, select a range and copy it into another sheet on the device they plan to use. I'd pay close attention to the moment they finish scrolling and start selecting. On my Xfce desktop, that's where they'd have to stop thinking about the spreadsheet and start thinking about the mouse.
