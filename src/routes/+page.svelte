@@ -2,6 +2,7 @@
   import "@fontsource-variable/manrope";
   import { tick } from "svelte";
   import { ArrowDown, ArrowUpRight, Mail, MapPin, Menu, X } from "@lucide/svelte";
+  import BusinessCard from "$lib/components/BusinessCard.svelte";
   import Portrait from "$lib/components/Portrait.svelte";
   import Seo from "$lib/components/Seo.svelte";
   import photo from "$lib/assets/photo.webp";
@@ -55,6 +56,12 @@
   }
 </script>
 
+{#snippet mark()}
+  <svg class="mark" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+    <path d="M2 4h21a10 10 0 0 1 3 19.5L34 33H23L12 19h10a3.5 3.5 0 0 0 0-7H2zM2 16h7v17H2z" />
+  </svg>
+{/snippet}
+
 <Seo {jsonLd} />
 <svelte:window onkeydown={onKeydown} />
 <div class="site" id="top">
@@ -62,9 +69,7 @@
     <a class="sr-only focus:not-sr-only" href="#main">Skip to content</a>
     <header class="bar">
       <a class="brand" href="#top">
-        <svg class="mark" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
-          <path d="M2 4h21a10 10 0 0 1 3 19.5L34 33H23L12 19h10a3.5 3.5 0 0 0 0-7H2zM2 16h7v17H2z" />
-        </svg>
+        {@render mark()}
         {site.name}
       </a>
       <nav id="nav" aria-label="Main" class:show={menuOpen} bind:this={nav}>
@@ -252,13 +257,14 @@
             Hiring an engineer or exploring an AI feature? Tell me what your team does today and where it gets
             stuck.
           </p>
+          <div class="actions">
+            <a class="cta primary" href="mailto:{site.email}?subject=Engineering%20role">
+              Discuss a role <Mail size={18} />
+            </a>
+            <a class="cta" href="/consulting">Consulting <ArrowUpRight size={17} /></a>
+          </div>
         </div>
-        <div class="actions">
-          <a class="cta primary" href="mailto:{site.email}?subject=Engineering%20role">
-            Discuss a role <Mail size={18} />
-          </a>
-          <a class="cta" href="/consulting">Consulting <ArrowUpRight size={17} /></a>
-        </div>
+        <BusinessCard {mark} />
       </section>
     </main>
     <footer>
@@ -342,6 +348,8 @@
   .mark {
     width: 32px;
     height: 32px;
+  }
+  .brand .mark {
     color: var(--lime);
   }
   nav {
@@ -643,6 +651,7 @@
   .contact {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    align-items: center;
     gap: 32px;
     margin-top: 80px;
     padding: 56px 0;
@@ -654,11 +663,6 @@
   }
   .contact h2 {
     font-size: clamp(40px, 5vw, 64px);
-  }
-  .contact .actions {
-    justify-content: flex-end;
-    margin-top: 0;
-    align-content: center;
   }
   footer {
     border-top: 1px solid var(--line);
@@ -689,9 +693,6 @@
     }
     .contact {
       grid-template-columns: 1fr;
-    }
-    .contact .actions {
-      justify-content: flex-start;
     }
     .hero {
       gap: 2%;
@@ -884,9 +885,6 @@
       margin-top: 48px;
       padding-block: 40px;
       gap: 24px;
-    }
-    .contact .actions {
-      justify-content: start;
     }
     .other {
       margin-top: 24px;
