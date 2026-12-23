@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 282" font-family="Arial, sans-serif">
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ddf3d3" opacity=".22" />
+    </pattern>
+    <clipPath id="glass"><path d="M89 79l14 138c2 30 124 30 126 0l14-138Z" /></clipPath>
+  </defs>
+  <rect width="520" height="282" fill="#284e3f" />
+  <rect width="520" height="282" fill="url(#dots)" />
+  <ellipse cx="167" cy="229" rx="101" ry="24" fill="#163729" />
+  <g transform="rotate(7 337 134)">
+    <rect x="226" y="48" width="212" height="197" rx="13" fill="#173329" />
+    <rect x="226" y="42" width="212" height="197" rx="13" fill="#e1efd1" />
+    <g font-size="14" fill="#274b39" font-weight="650">
+      <text x="253" y="77" font-size="18" font-weight="800">Matcha latte</text>
+      <path d="M392 55q0 14-14 14 14 0 14 14 0-14 14-14-14 0-14-14" fill="#427c51" />
+      <path d="M251 92h162M251 186h162" stroke="#99b591" />
+      <text x="253" y="117">Matcha</text>
+      <text x="253" y="143">Milk</text>
+      <text x="253" y="169">Syrup</text>
+      <g text-anchor="end">
+        <text x="412" y="117">3 g</text>
+        <text x="412" y="143">150 ml</text>
+        <text x="412" y="169">10 ml</text>
+      </g>
+      <text x="253" y="214" font-weight="800">1 serving</text>
+      <path d="M358 208h12m28 0h12m-6-6v12" stroke="#335434" stroke-width="2" />
+    </g>
+  </g>
+  <g transform="rotate(-6 165 150)">
+    <g clip-path="url(#glass)">
+      <rect x="84" y="76" width="163" height="166" fill="#f5efd0" />
+      <path d="M83 86h172v57q-28 41-50 23t-41 12q-27 18-39-9t-42-9Z" fill="#b9d36c" />
+      <path d="M80 74h175v49q-27 28-41 9t-40 4q-22 34-50 5t-44-1Z" fill="#789c40" />
+      <path d="M113 81l13 145M220 88l-12 136" stroke="#fff" stroke-opacity=".36" stroke-width="8" />
+    </g>
+    <path d="M89 79l14 138c2 30 124 30 126 0l14-138Z" stroke="#e8f4d9" fill="none" stroke-width="3" />
+    <ellipse cx="166" cy="79" rx="77" ry="27" fill="#89ae4e" stroke="#f1f7da" stroke-width="4" />
+    <path d="M185 77l29-56" stroke="#eed7a7" stroke-width="12" />
+    <g fill="#deedc3" fill-opacity=".73" stroke="#f2f6cd" stroke-width="1.5">
+      <rect x="111" y="63" width="38" height="25" rx="7" transform="rotate(-14 130 75)" />
+      <rect x="150" y="53" width="30" height="23" rx="6" transform="rotate(12 165 65)" />
+      <rect x="164" y="78" width="39" height="21" rx="6" transform="rotate(-8 183 89)" />
+    </g>
+  </g>
+</svg>

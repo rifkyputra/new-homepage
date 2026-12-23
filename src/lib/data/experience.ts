@@ -1,47 +1,35 @@
-// Mirrors static/resume.tex. Update both together.
 export const experience = [
   {
+    period: "Aug 2026 – Present",
+    company: "Micromeet",
     role: "Full Stack Developer",
-    company: "Micromeet.ai (Microware Group)",
-    place: "Jakarta",
-    period: "Aug 2026 – now",
-    highlights: [
-      "Building AI-powered tools that help doctors and administrative teams cut service turnaround time",
-      "Full-stack healthcare workflows across backend APIs, clinical-facing interfaces and operational dashboards",
-    ],
+    summary:
+      "I help build the LLM pipeline that drafts occupational health reports in MCU CoPilot. I also built tools that show doctors which findings need attention and why.",
   },
   {
-    role: "Software Engineer",
-    company: "PT Xtremax Indonesia",
-    place: "Bandung",
     period: "May – Aug 2026",
-    highlights: ["Government digital-service platform; CI/CD, deployment reliability and release governance"],
+    company: "Xtremax",
+    role: "Software Engineer",
+    summary: "I worked on a proof of concept for an integrated data exchange between government agencies.",
   },
   {
-    role: "Software Engineer",
-    company: "EngageRocket (Singapore)",
-    place: "Remote",
     period: "Jan 2025 – Jan 2026",
-    highlights: [
-      "Recoverable ingestion pipeline for 100k+ row Excel uploads",
-      "Front-end test coverage from 0% to 30%; on-call incident response",
-    ],
-  },
-  {
-    role: "Senior Full Stack Developer",
-    company: "ABBA Maintenance (Singapore)",
-    place: "Remote",
-    period: "Jul 2023 – Jan 2025",
-    highlights: [
-      "Employee management platform with live worker location and nearest-worker dispatch",
-      "Supervised interns from the National University of Singapore",
-    ],
-  },
-  {
+    company: "EngageRocket",
     role: "Software Engineer",
-    company: "PT Berau Coal Energy (Sinarmas)",
-    place: "Jakarta",
+    summary:
+      "I built an interactive org chart that showed who reported to whom. I also developed role management features for the employee management system.",
+  },
+  {
+    period: "Jul 2023 – Jan 2025",
+    company: "ABBA Maintenance",
+    role: "Senior Full Stack Developer",
+    summary: "I built tools to help dispatchers in Singapore find the closest worker to each job.",
+  },
+  {
     period: "May 2020 – Jul 2023",
-    highlights: ["Offline-first safety app for 500+ daily users in remote mining sites; led the React Native → Flutter rewrite"],
+    company: "Berau Coal",
+    role: "Software Engineer",
+    summary:
+      "I was part of the team that rebuilt a mine safety app in Flutter. More than 500 people used it daily, including at remote sites where it had to work offline.",
   },
 ];

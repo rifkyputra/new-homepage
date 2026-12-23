@@ -10,6 +10,15 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "MCU CoPilot",
+    description:
+      "At Micromeet, I help build the LLM pipeline for occupational health reports. I built checks for missing test results and tools for doctors to review the evidence behind a draft.",
+    technologies: ["NestJS", "Vue", "PostgreSQL", "LLM"],
+    demo: "https://www.micromeet.ai/en/products/mcu-copilot",
+    status: "proprietary",
+    date: "2026",
+  },
+  {
     title: "Gnomix",
     description:
       "Digital Activation: gnomix lets brands and agencies run engagements people actually join. An Event (booth day, launch night) with QR check-in, a Lucky Wheel, games, and prizes; or a Campaign, a running program participants enroll in over time. Participants join by link or WhatsApp, no account or login, and stay one person across every activation an organization runs.",
@@ -20,8 +29,8 @@ export const projects: Project[] = [
   {
     title: "Devlyn",
     description:
-      "Formula-management platform for recipes, automatic cost calculation, and compliance documentation — serving home kitchens through factories across F&B, cosmetics, pharmaceuticals, and crafts.",
-    technologies: ["TypeScript", "Postgres", "Cloudflare"],
+      "An AI assistant for drafting and refining recipes. Producers can scale a batch, generate a shopping list and calculate costs per serving from ingredient prices and labour costs.",
+    technologies: ["TypeScript", "React", "TanStack Start", "Hono", "Cloudflare"],
     demo: "https://withdevlyn.com",
     status: "personal",
     date: "2026",
@@ -111,7 +120,7 @@ export const projects: Project[] = [
   {
     title: "iSAFE BIB",
     description:
-      "Health, safety, and environment app with offline mode support for 500+ daily active users in remote mining areas. Spearheaded major upgrade and rewrite from React Native to Flutter. Major upgrade from Flutter 1 to Flutter 2, huge codebase up to 100k lines of code.",
+      "I was part of the team that rewrote this mine safety app from React Native to Flutter. It supported offline work and data sync for 500+ daily users at remote sites.",
     technologies: ["Flutter", "Offline Sync", "SQLite"],
     status: "proprietary",
     date: "2020-2023",

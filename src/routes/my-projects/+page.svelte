@@ -72,8 +72,8 @@
     <p class="eyebrow">Projects</p>
     <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Everything I've built</h1>
     <p class="mt-4 text-lg text-muted">
-      Open-source tools, my own products, and work for clients and employers. The best ones have full
-      <a href="/#work" class="text-link">case studies</a>.
+      Open-source tools, my own products, and work for clients and employers.
+      <a href="/#work" class="text-link">See how MCU CoPilot and Devlyn work</a>.
     </p>
   </header>
 

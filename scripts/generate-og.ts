@@ -83,7 +83,7 @@ async function main(): Promise<void> {
     {
       eyebrow: site.title,
       title: site.name,
-      subtitle: "AI R&D at Micromeet · Rust infrastructure · Indonesia",
+      subtitle: "MCU CoPilot · Devlyn · Jakarta, Indonesia",
       footer: "",
     },
     join(root, "static/og.png"),

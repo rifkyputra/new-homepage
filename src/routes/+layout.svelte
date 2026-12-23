@@ -14,14 +14,14 @@
     },
   });
 
-  // The internal component gallery keeps its own full-page styling.
-  const bare = $derived(page.url.pathname.startsWith("/design-system"));
+  const home = $derived(page.url.pathname === "/");
+  const bare = $derived(home || page.url.pathname.startsWith("/design-system"));
 </script>
 
 <svelte:head>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content={home ? "#0e100f" : "#0a0a0a"} />
 </svelte:head>
 
 <Toaster richColors position="top-center" theme="dark" />
