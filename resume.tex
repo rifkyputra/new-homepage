@@ -1,255 +1,106 @@
-\documentclass[letterpaper,11pt]{article}
-
-\usepackage{latexsym}
-\usepackage[empty]{fullpage}
-\usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
-\usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
-\usepackage{fancyhdr}
-\usepackage[english]{babel}
-\usepackage{tabularx}
-
-
-\usepackage[
-  a4paper,
-  left=3cm,
-  right=2cm,
-  top=3cm,
-  bottom=5cm,
-]{geometry}
-
-
-
-
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=18mm,footskip=10mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.96]{helvet}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{1F3034}
+\definecolor{accent}{HTML}{005E52}
+\definecolor{muted}{HTML}{485C60}
+\usepackage[colorlinks,urlcolor=accent,pdfauthor={Rifky Adni Putra},
+  pdftitle={Rifky Adni Putra | Applied AI Engineer}]{hyperref}
 \input{glyphtounicode}
-
-% Font options (default Computer Modern)
-% Font options
-\usepackage[scaled]{helvet}
-\renewcommand\familydefault{\sfdefault}
-
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-
-\addtolength{\oddsidemargin}{-0.65in}
-\addtolength{\evensidemargin}{-0.65in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.3in}
-\addtolength{\textheight}{1.0in}
-
-\urlstyle{same}
-\raggedbottom
-\raggedright
-\setlength{\tabcolsep}{0in}
-
-
-
-% Section formatting
-\titleformat{\section}{}{}{0em}{}[\titlerule]
-
-% Ensure PDF is machine readable
 \pdfgentounicode=1
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\raggedright
+\pagestyle{empty}
 
-% Custom commands
-\newcommand{\resumeItem}[1]{\item\small{#1}}
-\newcommand{\resumeSubheading}[4]{
-  \vspace{2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{#3} & \textit{#4} \\
-    \end{tabular*}\vspace{-5pt}
-}
-\newcommand{\stack}[1]{\item\small{\textbf{Stack: } #1}\vspace{-5pt}} 
-\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
-\newcommand{\resumeSubHeadingList}{\begin{itemize}[leftmargin=0.16in, label={}]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.2in]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
-\newcommand{\SectionTitle}{\Large\bfseries\scshape\raggedright}
-
+\newcommand{\heading}[1]{%
+  \par\vspace{13pt}{\Large\bfseries\color{accent}#1\par}
+  \vspace{3pt}{\color{accent}\hrule}\vspace{2pt}}
+\newcommand{\entry}[2]{%
+  \par\vspace{10pt}\textbf{\large #1}\hfill{\small\color{muted}#2}\par}
+\newcommand{\meta}[1]{\vspace{2pt}{\small\color{muted}#1\par}}
+\newcommand{\point}[1]{%
+  \par\vspace{3pt}\hangindent=13pt\makebox[13pt][l]{\textcolor{accent}{\textbullet}}#1\par}
+\newcommand{\lineitem}[2]{\par\vspace{5pt}\textbf{#1} #2\par}
 
 \begin{document}
+\color{ink}
+{\Huge\bfseries Rifky Adni Putra\par}
+\vspace{2pt}{\Large\bfseries\color{accent}Applied AI Engineer\par}
+\vspace{6pt}
+Jakarta, Indonesia \quad \href{mailto:rifkyadp@gmail.com}{rifkyadp@gmail.com} \quad \href{tel:+6283104904353}{+62 831 049 04353}\par
+\href{https://rifkyadni.com/}{rifkyadni.com} \quad
+\href{https://www.linkedin.com/in/rifptra/}{linkedin.com/in/rifptra} \quad
+\href{https://github.com/rifkyputra}{github.com/rifkyputra}\par
 
-\begin{center}
-  \textbf{\Huge Rifky Adni Putra} \\
-  \small +62 831 049 04353 $|$ \href{mailto:rifkyadp@gmail.com}{rifkyadp@gmail.com} $|$ 
-  \href{https://linkedin.com/in/rifptra}{linkedin.com/in/rifptra} $|$
-  \href{https://github.com/rifkyputra}{github.com/rifkyputra} \\
-\end{center}
+\vspace{11pt}
+Full-stack engineer with 6+ years of experience building software for teams in Indonesia and Singapore. At Micromeet, I work on AI-assisted medical reporting, from checks for missing exam results to the tools doctors use to verify a draft. My independent projects include an AI recipe assistant and a research agent for Indonesian texts.
 
-\section{\SectionTitle {Summary}}
-Full-stack software engineer with 6+ years of experience shipping production systems for Singaporean and Indonesian teams, now building AI-powered healthcare workflows at Micromeet. Works across Node.js, Go, Python and Rust, with Cloud-Native infrastructure (KCNA \& KCSA) and AWS. Builds open-source self-hosting infrastructure in Rust (kuadrat, postlab) and publishes the benchmarks behind it. Comfortable in fast-paced, remote and onsite environments.
+\heading{Professional experience}
+\entry{Micromeet (Microware Group) | Full Stack Developer}{Aug 2026 -- Present}
+\meta{Jakarta, Indonesia \enspace\textperiodcentered\enspace NestJS, Vue, PostgreSQL}
+\point{Contribute to the LLM pipeline in \href{https://www.micromeet.ai/en/products/mcu-copilot}{MCU CoPilot} that drafts occupational health reports for doctors to review against exam findings and job requirements.}
+\point{Built checks that withhold a fitness-for-work suggestion when a required measurement is missing. The physician makes the final decision.}
+\point{Developed a review queue that shows staff which results are missing and helps doctors trace flagged cases back to the measurements that triggered them.}
 
-\section{\SectionTitle {Work Experience}}
-\resumeSubHeadingList
-  \resumeSubheading
-      {Full Stack Developer}{Aug 2026 -- Present}
-      {Microware Group, Micromeet.ai}{Jakarta, ID - Onsite}
-      \resumeItem{\textbf{Stack:} NestJS, Vue, PostgreSQL}
-      \resumeSubHeadingList
-          \resumeItem{\textbullet\ Building AI-powered tools that help doctors and administrative teams reduce service-level turnaround time.}
-          \resumeItem{\textbullet\ Developed full-stack healthcare workflows across backend APIs, clinical-facing interfaces, and operational dashboards.}
-      \resumeSubHeadingListEnd
-  \resumeSubheading
-      {Software Engineer}{May 2026 -- Aug 2026}
-      {PT Xtremax Indonesia (Digital Transformation \& Cloud Solutions)}{Bandung, ID - Onsite}
-      \resumeItem{\textbf{Stack:} Next.js, PostgreSQL}
-      \resumeSubHeadingList
-          \resumeItem{\textbullet\ Built next-generation government infrastructure for modern public-sector digital services.}
-          \resumeItem{\textbullet\ Applied Harness engineering practices to streamline CI/CD workflows, deployment reliability, and release governance.}
-          \resumeItem{\textbullet\ Contributed to scalable, reliable platform components supporting government service delivery.}
-      \resumeSubHeadingListEnd
-  \resumeSubheading
-      {Software Engineer}{Jan 2025 -- Jan 2026}
-      {EngageRocket Pte. Ltd. (Employee Engagement Platform)}{Singapore, SG - Remote}
-      \resumeItem{\textbf{Stack:} Go, Node.js, PostgreSQL, Redis, Docker, Kubernetes, AWS}
-      \resumeSubHeadingList
-          \resumeItem{\textbullet\ Engineered a resilient data ingestion pipeline to process 100k+ row Excel uploads; implemented stateful, recoverable logic to ensure data integrity.}
-          \resumeItem{\textbullet\ Developed a graph-based organizational structure feature using React and Go, optimizing complex hierarchical data visualization for enterprise clients.}
-          \resumeItem{\textbullet\ Handled production incident resolution during on-call rotations, maintaining high system availability.}
-          \resumeItem{\textbullet\ Established front-end testing standards (Jest/React Testing Library), increasing coverage from 0\% to 30\% and reducing regression bugs in the core product.}
-          \resumeItem{\textbullet\ Developed core modules with clean, scalable architecture that supports future AI integrations.}
-      \resumeSubHeadingListEnd
-  \resumeSubheading
-      {Senior Full Stack Developer}{July 2023 -- Jan 2025}
-      {ABBA Maintenance Pte. Ltd. (Home cleaning company)}{Singapore, SG - Remote} \\
-      \resumeItem{\textbf{Stack:} Hono (Node.js), React.js/Next.js, PostgreSQL, tRPC, RabbitMQ, AWS}
-      \resumeSubHeadingList
-          \resumeItem{\textbullet\ Developed and deployed an employee management platform.}
-          \resumeItem{\textbullet\ Tracked real-time employee locations and displayed the nearest worker to each client improving dispatch efficiency and reducing manual coordination time.}
-          \resumeItem{\textbullet\ Created Github Action CI/CD pipeline to ensure fast iteration.}
-          \resumeItem{\textbullet\ Architected backend APIs and optimized data flows across distributed systems.}
-          \resumeItem{\textbullet\ Directed and supervise interns from National University of Singapore.}
-      \resumeSubHeadingListEnd
-  \resumeSubheading
-      {Software Engineer}{May 2020 -- July 2023}
-      {PT Berau Coal Energy Tbk (Mining, Sinarmas Group - Indonesian Conglomerates)}{Jakarta, ID}
-      \resumeItem{\textbf{Stack:} Node.js (Koa.js), Vue, Flutter, Express(Node.js), MongoDB, AWS}
-      \resumeSubHeadingList
-          \resumeItem{\textbullet\ Built mobile apps for mining operation with remote location constraint. full offline mode sync capability.}
-          \resumeItem{\textbullet\ Code Contributor to internal web applications supporting mining operations.}
-          \resumeItem{\textbullet\ Develop Solar Panel Installation App.}
-          \resumeItem{\textbullet\ Contributed to the company's transition toward paperless workflows.}
-      \resumeSubHeadingListEnd
-\resumeSubHeadingListEnd
+\entry{PT Xtremax Indonesia | Software Engineer}{May 2026 -- Aug 2026}
+\meta{Bandung, Indonesia \enspace\textperiodcentered\enspace Next.js, PostgreSQL}
+\point{Worked on a proof of concept for an integrated data exchange between government agencies.}
 
+\entry{EngageRocket | Software Engineer}{Jan 2025 -- Jan 2026}
+\meta{Singapore, remote \enspace\textperiodcentered\enspace Go, React, Node.js, PostgreSQL, Redis, AWS}
+\point{Built an interactive organisational chart in React and Go to show reporting relationships across teams and management levels.}
+\point{Developed role management features for the employee management system.}
+\point{Built a recoverable import pipeline for Excel files with over 100,000 rows.}
+\point{Raised frontend test coverage from 0\% to 30\% with Jest and React Testing Library.}
 
-\section{\SectionTitle{Projects}}
-\resumeSubHeadingList
+\entry{ABBA Maintenance | Senior Full Stack Developer}{Jul 2023 -- Jan 2025}
+\meta{Singapore, remote \enspace\textperiodcentered\enspace Node.js, React, PostgreSQL, RabbitMQ, AWS}
+\point{Built an employee management platform that used live location data to show dispatchers the nearest worker for each customer visit.}
+\point{Set up CI/CD with GitHub Actions and supervised interns from the National University of Singapore.}
 
-\resumeSubheading
-      {Devlyn (withdevlyn.com)}{2026 -- Present}
-      {Author}{NestJS, PostgreSQL, Cloudflare, TypeScript}
-      \resumeItem{Formula-management platform for recipes, automatic cost calculation, inventory, and compliance documentation across F\&B, cosmetics, pharmaceuticals, and craft production workflows.}
+\entry{PT Berau Coal Energy | Software Engineer}{May 2020 -- Jul 2023}
+\meta{Jakarta, Indonesia \enspace\textperiodcentered\enspace Flutter, SQLite, Node.js, Vue}
+\point{Worked on the team that rewrote iSAFE BIB, a mine safety app, from React Native to Flutter. The app supported offline work and data sync for 500+ daily users at remote mining sites.}
 
-\resumeSubheading
-      {Gnomix (gnomix.id)}{2026 -- Present}
-      {Author}{TanStack Router, Hono, oRPC, Drizzle, PostgreSQL}
-      \resumeItem{Digital activation platform for brands and agencies to run event and campaign engagement programs with QR check-in, lucky wheel, games, prizes, and WhatsApp-based participation.}
+\newpage
+\textbf{Rifky Adni Putra}\hfill\textcolor{accent}{\textbf{Applied AI Engineer}}\par
+\heading{Selected projects}
+\entry{Devlyn | AI-assisted recipe formulation}{\href{https://withdevlyn.com/}{withdevlyn.com}}
+\point{Built an AI assistant that helps food and beverage producers draft and refine recipes. Devlyn uses their ingredient prices and labour costs to calculate costs per batch and per serving.}
+\point{Added tools to scale recipe quantities for production runs and generate shopping lists.}
+\meta{TypeScript, React, TanStack Start, Hono, Cloudflare Workers}
 
-\resumeSubheading
-      {kuadrat (github.com/rifkyputra/kuadrat)}{2026 -- Present}
-      {Author, open source}{Rust, systemd, Podman Quadlet, Caddy, MCP}
-      \resumeItem{Single-host deploy daemon with systemd as the only supervisor: six-stage deploy loop with automatic rollback, crash reconciliation, web UI, webhook and an MCP surface for AI agents. Benchmarked 25 MB of supervisor RAM for 10 containers vs 334 MB on Docker.}
+\entry{Indokorpus | Research agent for Indonesian texts}{\href{https://indokorpus.withdevlyn.com/}{indokorpus.withdevlyn.com}}
+\point{Built a digital library of public-domain books and transcripts with an editorial review queue.}
+\point{Developed a research agent that uses retrieval-augmented generation (RAG) to answer questions from the reviewed collection.}
+\meta{TypeScript, PostgreSQL, RAG}
 
-\resumeSubheading
-      {Chill6 (chill6.space)}{2025 -- Present}
-      {Author}{TanStack Router, Cloudflare Workers, D1, R2}
-      \resumeItem{Indonesian web hub with WhatsApp top-up ordering, interactive stories, mini games and anonymous place reviews. Review API on Workers + D1 with salted-hash pseudonyms, Turnstile, rate limits and report-to-hide; browser-side WebCodecs compression for photo/video uploads to R2.}
+\entry{kuadrat | Open-source deployment daemon}{\href{https://github.com/rifkyputra/kuadrat}{github.com/rifkyputra/kuadrat}}
+\point{Built a single-host deployment tool with automatic rollback and crash recovery. Exposed deployment events to AI agents through the Model Context Protocol (MCP).}
+\point{Measured 25 MB of supervisor memory for 10 containers versus 334 MB with Docker. Published the \href{https://rifkyadni.com/blog/kuadrat}{benchmark method and results}, including the lack of a throughput difference.}
+\meta{Rust, systemd, Podman Quadlet, Caddy, MCP}
 
-\resumeSubheading
-      {Jakarta Eye Center Apps}{Dec 2021 -- Dec 2023} 
-      {Freelance Mobile App Developer}{Flutter}
-      \resumeItem{Led Discovery Phases for new feature sets, transforming client feedback into a prioritized Product Backlog and clear Acceptance Criteria for the development team, implementing robust API integrations and asynchronous payment processing. resulting an increase of user retention and customer satisfaction}
+\entry{postlab | Open-source server management}{\href{https://github.com/rifkyputra/postlab}{github.com/rifkyputra/postlab}}
+\point{Built a terminal interface for managing services, packages and firewalls. Added background operations, configuration backups and a coding agent interface with a tool log.}
+\meta{Rust, Linux, systemd, Docker, Podman}
 
-  \resumeSubheading
-      {iSAFE BIB}{April 2020 -- Aug 2023} 
-      {Software Engineer}{Flutter}
-      \resumeItem{Developed a comprehensive health, safety, and environment app with offline mode support, catering to 500+ daily active users in remote areas, ensuring continuity of service and high reliability, Spearheaded Major upgrade and rewrite from React Native to Flutter. Major Upgrade from Flutter 1 to Flutter 2 increasing type checking resulting in lesser bugs. Huge codebase up to 100k lines of codes.}
-\resumeSubheading
-      {Open Source Projects}{Jan 2020 -- Present} 
-      {Authors \& Contributors}{Bash, Dart, Flutter, Rust, React.js, etc.}
-      \resumeSubHeadingList
-          \resumeItem{\textbullet\ \textbf{Infrastructure:} postlab (server-management TUI, 64 stars)}
-          \resumeItem{\textbullet\ \textbf{Networking tools:} sshii} 
-          \resumeItem{\textbullet\ \textbf{Linux Desktop:} KppleMenu}
-          \resumeItem{\textbullet\ \textbf{Experimentals:} honotan, dart’s shelf article API, firebase face recognition, rust actix api, todoids, soundboard pwa}
-      \resumeSubHeadingListEnd
-\resumeSubHeadingListEnd
+\heading{Technical skills}
+\lineitem{Applied AI:}{LLM integration, retrieval-augmented generation, LangChain, LangGraph, MCP, human review workflows}
+\lineitem{Backend and data:}{TypeScript, Node.js, NestJS, Go, Python, FastAPI, PostgreSQL, Redis, RabbitMQ}
+\lineitem{Frontend and mobile:}{React, Next.js, Vue, Svelte, Flutter}
+\lineitem{Infrastructure and testing:}{Rust, AWS, Cloudflare, Docker, Kubernetes, GitHub Actions, Jest, Vitest}
 
-\section{\SectionTitle{Technical Skills}}
-\resumeSubHeadingList
-  \resumeItem{\textbf{Core Backend}: Node.js (NestJS, Hono, Express), Go (Chi, Fiber, Echo), FastAPI TypeScript, Python}
-  \resumeItem{\textbf{Cloud \& Infrastructure}: Kubernetes (KCNA/KCSA Certified), AWS (EC2, S3, ECS, RDS), Docker, CI/CD (GitHub Actions), Cloudflare(R2, Workers, D1 Database), Google Cloud}
-  \resumeItem{\textbf{Database \& Data}: PostgreSQL, Redis, MongoDB, RabbitMQ (Messaging), PostGIS}
-  \resumeItem{\textbf{Testing \& Quality}: Jest, Vitest, React Testing Library}
-  \resumeItem{\textbf{Cross-Functional}: React.js, Next.js, Tanstack Start, Svelte, Flutter (Mobile), System Design}
-  \resumeItem{\textbf{GIS}: PostGIS, Google Maps API }
-  \resumeItem{\textbf{Dev Platforms}: Firebase, Supabase, Convex }
-  \resumeItem{\textbf{Scripting}: Bash, Python, Bun }
-  \resumeItem{\textbf{AI/Automation}: LangChain, LangGraph, RAG }
-  \resumeItem{\textbf{Architecture}: Microservices, Event-Driven Architecture, Monolithic, CQRS, RESTful APIs, tRPC, WebSockets, Serverless}
-\resumeSubHeadingListEnd
+\heading{Certifications}
+\lineitem{The Linux Foundation}{\hfill Dec 2025 -- Dec 2027}
+\par Kubernetes and Cloud Native Associate (KCNA)\\
+Kubernetes and Cloud Native Security Associate (KCSA)
+\lineitem{Microsoft Certified: Azure Fundamentals}{\hfill Nov 2022}
 
-
-
-\section{\SectionTitle{Certifications}}
-\resumeSubHeadingList
-\resumeSubheading
-{KCNA: Kubernetes and Cloud Native Associate}{Issued Dec 2025 · Expires Dec 2027}
-{The Linux Foundation}{}
-\resumeItem{Credential ID LF-qc5h22ipix}
-
-\resumeSubheading
-{KCSA: Kubernetes and Cloud Native Security Associate}{Issued Dec 2025 · Expires Dec 2027}
-{The Linux Foundation}{}
-\resumeItem{Credential ID LF-r4zzn7mh1x}
-
-\resumeSubheading
-{Amazon Aurora PostgreSQL and Amazon RDS PostgreSQL}{Issued May 2024}
-{Amazon Web Services (AWS)}{}
-
-\resumeSubheading
-{Introduction to Amazon Elastic Container Service}{Issued Nov 2022}
-{Amazon Web Services (AWS)}{}
-
-\resumeSubheading
-{Microsoft Certified: Azure Fundamentals}{Issued Nov 2022}
-{Microsoft}{}
-
-\resumeSubheading
-{IT Bootcamp for Vocational School at SMM (Batch 1)}{Issued May 2022}
-{PT Enigma Cipta Humanika}{}
-
-
-\resumeSubHeadingListEnd
-
-\section{\SectionTitle {Education}}
-\resumeSubHeadingList
-  \resumeSubheading
-      {INDRAPRASTA PGRI UNIVERSITY}{ }
-      {Major in Informatics Engineering}{ - } 
-      \resumeSubHeadingList
-      \resumeItem{\textbullet\ Learning: Computer Science, Operating Systems; Algorithms; Data Structure; OOP}
-      \resumeSubHeadingListEnd
-  \resumeSubheading
-      {Enigma Camp}{ } 
-      {IT Bootcamp Graduate}{2020} 
-      \resumeSubHeadingList
-      \resumeItem{\textbullet\ Learning: Flutter; React.js; Agile;}
-      \resumeSubHeadingListEnd
-\resumeSubHeadingListEnd
-
-\section{\SectionTitle{Additionals}}
-\resumeSubHeadingList
-      \resumeItem{\textbf{Languages:} English, Indonesian}{} \\
-\resumeSubHeadingListEnd
-
+\heading{Education and languages}
+\lineitem{Indraprasta PGRI University}{\enspace\textperiodcentered\enspace Informatics Engineering}
+\lineitem{Enigma Camp}{\enspace\textperiodcentered\enspace IT Bootcamp, 2020}
+\lineitem{Languages:}{Indonesian and English}
 \end{document}
